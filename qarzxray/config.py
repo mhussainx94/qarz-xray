@@ -7,6 +7,7 @@ Other modules import from this file; they never hard-code these values.
 from __future__ import annotations
 
 import os
+import tempfile
 from pathlib import Path
 
 # --- Paths -----------------------------------------------------------------
@@ -25,6 +26,13 @@ ZIP_MAGIC = b"PK\x03\x04"
 MAX_ARCHIVE_ENTRIES = 20_000
 MAX_UNCOMPRESSED_BYTES = 1024 * 1024 * 1024  # 1 GB declared total in the central directory
 SCAN_TIMEOUT_SECONDS = 30
+# Room for multipart boundaries and part headers on top of the file itself. A request whose
+# declared or streamed body exceeds MAX_UPLOAD_BYTES + this is refused with FILE_TOO_LARGE.
+MULTIPART_OVERHEAD_BYTES = 64 * 1024
+# Private folder for uploads in progress (mode 0700). Only files named UPLOAD_PREFIX* are
+# ever written or cleaned there; the client's filename is never used on disk.
+UPLOAD_DIR = Path(tempfile.gettempdir()) / "qarzxray-uploads"
+UPLOAD_PREFIX = "upload-"
 
 # --- Whitelist matching (rapidfuzz scores, 0-100) ---------------------------
 NAME_MATCH_THRESHOLD = 90  # >= this: LISTED
