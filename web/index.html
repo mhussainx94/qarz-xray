@@ -4,15 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Check a loan app against SECP's whitelist and see what its APK can access, in Urdu or English.">
-  <title>Qarz X-Ray — check a loan app before it checks you</title>
+  <meta name="theme-color" content="#0B2545">
+  <title>Qarz X-Ray</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <!-- Placeholder page. The full interface is built in Phase 3 (docs/SPEC.md §6). -->
-  <main class="container">
-    <h1>Qarz X-Ray</h1>
-    <p>Check a loan app before it checks you.</p>
-    <p>The interface is under construction.</p>
+  <!-- Every visible string is filled in by js/i18n.js from i18n/*.json (SPEC §6.6). -->
+  <a class="skip-link" href="#main" data-i18n="nav.skip"></a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#/" data-i18n-aria-label="nav.home">
+        <img src="icons/logo.svg" alt="" width="32" height="32">
+        <span data-i18n="app.name"></span>
+      </a>
+      <button type="button" class="lang-toggle" id="lang-toggle"
+              data-i18n="lang.switch" data-i18n-aria-label="lang.switch_label"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <div id="view" class="view"></div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p data-i18n="footer.disclaimer"></p>
+      <p><a href="#/about" data-i18n="footer.about"></a></p>
+    </div>
+  </footer>
+
 </body>
 </html>
