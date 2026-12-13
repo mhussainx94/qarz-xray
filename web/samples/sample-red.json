@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "kind": "apk_scan",
+  "app": {
+    "package": "pk.fastqarz.demo",
+    "label": "FastQarz Demo",
+    "version_name": "1.2",
+    "version_code": 12,
+    "min_sdk": 24,
+    "target_sdk": 34,
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.READ_CONTACTS",
+      "android.permission.SEND_SMS",
+      "android.permission.READ_SMS",
+      "android.permission.READ_EXTERNAL_STORAGE",
+      "android.permission.CALL_PHONE",
+      "android.permission.ACCESS_NETWORK_STATE"
+    ],
+    "sha256": "d9240c405ddce1a39f30388a87a47f2621c6f384697871de571a580513360a90",
+    "signed": true,
+    "cert_sha256": [
+      "44E72B2EE6B0C620FE3A6010F742E74EB46F308C9989970612289922BEE78996"
+    ]
+  },
+  "whitelist": {
+    "status": "NOT_LISTED",
+    "entry": null,
+    "score": 0.0,
+    "similar_to": null,
+    "suggestions": []
+  },
+  "findings": [
+    {
+      "id": "READ_CONTACTS",
+      "permission": "android.permission.READ_CONTACTS",
+      "tier": "restricted",
+      "category": "contacts",
+      "icon": "users",
+      "title_en": "Reads your contact list",
+      "title_ur": "آپ کے رابطوں کی فہرست پڑھتی ہے",
+      "why_en": "Illegal lenders use contact lists to pressure borrowers through family and friends. SECP rules restrict lending apps from accessing contacts.",
+      "why_ur": "غیر قانونی قرض ایپس رابطوں کی فہرست کے ذریعے رشتہ داروں اور دوستوں سے دباؤ ڈلواتی ہیں۔ SECP کے قواعد کے مطابق قرض ایپس کے لیے رابطوں تک رسائی پر پابندی ہے۔",
+      "source": "secp"
+    },
+    {
+      "id": "READ_EXTERNAL_STORAGE",
+      "permission": "android.permission.READ_EXTERNAL_STORAGE",
+      "tier": "restricted",
+      "category": "photos",
+      "icon": "folder-open",
+      "title_en": "Reads your photos and files",
+      "title_ur": "آپ کی تصاویر اور فائلیں پڑھتی ہے",
+      "why_en": "Gives access to photos and documents on your phone. SECP rules restrict lending apps from accessing the photo gallery.",
+      "why_ur": "اس سے فون میں موجود تصاویر اور دستاویزات تک رسائی ملتی ہے۔ SECP کے قواعد کے مطابق قرض ایپس کے لیے گیلری تک رسائی پر پابندی ہے۔",
+      "source": "secp"
+    },
+    {
+      "id": "READ_SMS",
+      "permission": "android.permission.READ_SMS",
+      "tier": "high",
+      "category": "sms",
+      "icon": "message-square-text",
+      "title_en": "Reads your text messages",
+      "title_ur": "آپ کے ٹیکسٹ پیغامات پڑھتی ہے",
+      "why_en": "Text messages include bank alerts and one-time passwords (OTPs).",
+      "why_ur": "ٹیکسٹ پیغامات میں بینک الرٹس اور OTP کوڈ بھی ہوتے ہیں۔",
+      "source": "model"
+    },
+    {
+      "id": "SEND_SMS",
+      "permission": "android.permission.SEND_SMS",
+      "tier": "high",
+      "category": "sms",
+      "icon": "send",
+      "title_en": "Can send text messages from your phone",
+      "title_ur": "آپ کے فون سے پیغامات بھیج سکتی ہے",
+      "why_en": "Messages sent from your number can reach anyone, and may cost you money.",
+      "why_ur": "آپ کے نمبر سے بھیجے گئے پیغامات کسی کو بھی جا سکتے ہیں، اور ان پر آپ کے پیسے بھی لگ سکتے ہیں۔",
+      "source": "model"
+    },
+    {
+      "id": "CALL_PHONE",
+      "permission": "android.permission.CALL_PHONE",
+      "tier": "high",
+      "category": "calls",
+      "icon": "phone-call",
+      "title_en": "Can make phone calls",
+      "title_ur": "فون کالز کر سکتی ہے",
+      "why_en": "The app can call any number directly.",
+      "why_ur": "ایپ براہِ راست کسی بھی نمبر پر کال کر سکتی ہے۔",
+      "source": "model"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "text_your_contacts",
+      "severity": "high",
+      "icon": "message-square-warning",
+      "title_en": "Can send messages to everyone in your phonebook",
+      "title_ur": "آپ کی فون بک کے ہر فرد کو پیغام بھیج سکتی ہے",
+      "why_en": "Reading contacts plus sending SMS is the exact combination used to message a borrower's family and friends.",
+      "why_ur": "رابطے پڑھنا اور SMS بھیجنا — یہی وہ امتزاج ہے جس سے قرض لینے والے کے گھر والوں اور دوستوں کو پیغامات بھیجے جاتے ہیں۔",
+      "source": "model",
+      "triggered_by": [
+        "READ_CONTACTS",
+        "SEND_SMS"
+      ]
+    },
+    {
+      "id": "upload_contacts",
+      "severity": "high",
+      "icon": "upload",
+      "title_en": "Can upload your whole contact list",
+      "title_ur": "آپ کے تمام رابطوں کی فہرست اپ لوڈ کر سکتی ہے",
+      "why_en": "Once uploaded, your contacts are out of your control.",
+      "why_ur": "ایک بار اپ لوڈ ہونے کے بعد آپ کے رابطے آپ کے اختیار میں نہیں رہتے۔",
+      "source": "model",
+      "triggered_by": [
+        "READ_CONTACTS",
+        "INTERNET"
+      ]
+    },
+    {
+      "id": "read_bank_sms",
+      "severity": "high",
+      "icon": "landmark",
+      "title_en": "Can read your bank and OTP messages and send them out",
+      "title_ur": "آپ کے بینک اور OTP والے پیغامات پڑھ کر باہر بھیج سکتی ہے",
+      "why_en": "Bank alerts reveal your balance and spending; OTPs can unlock your accounts.",
+      "why_ur": "بینک الرٹس سے آپ کا بیلنس اور خرچ معلوم ہوتا ہے، اور OTP سے آپ کے اکاؤنٹس کھولے جا سکتے ہیں۔",
+      "source": "model",
+      "triggered_by": [
+        "READ_SMS",
+        "INTERNET"
+      ]
+    },
+    {
+      "id": "upload_photos",
+      "severity": "high",
+      "icon": "image-up",
+      "title_en": "Can upload your photos",
+      "title_ur": "آپ کی تصاویر اپ لوڈ کر سکتی ہے",
+      "why_en": "Personal photos can be used to shame or threaten borrowers.",
+      "why_ur": "ذاتی تصاویر کو قرض لینے والوں کو شرمندہ کرنے یا دھمکانے کے لیے استعمال کیا جا سکتا ہے۔",
+      "source": "model",
+      "triggered_by": [
+        "INTERNET",
+        "READ_EXTERNAL_STORAGE"
+      ]
+    },
+    {
+      "id": "call_your_contacts",
+      "severity": "high",
+      "icon": "phone-outgoing",
+      "title_en": "Can call people in your phonebook",
+      "title_ur": "آپ کی فون بک کے لوگوں کو کال کر سکتی ہے",
+      "why_en": "Calls to your contacts can be used to pressure you through them.",
+      "why_ur": "آپ کے رابطوں کو کالز کر کے ان کے ذریعے آپ پر دباؤ ڈالا جا سکتا ہے۔",
+      "source": "model",
+      "triggered_by": [
+        "READ_CONTACTS",
+        "CALL_PHONE"
+      ]
+    }
+  ],
+  "other_permissions": [
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.INTERNET"
+  ],
+  "verdict": {
+    "level": "RED",
+    "reason": "NOT_LISTED",
+    "score": 100,
+    "title_en": "Not found on SECP's approved list",
+    "title_ur": "یہ ایپ SECP کی منظور شدہ فہرست میں نہیں ملی",
+    "summary_en": "This app's package ID is not on SECP's list of approved digital lending apps. SECP says lending apps that are not on its list are not authorised.",
+    "summary_ur": "اس ایپ کا پیکیج آئی ڈی SECP کی منظور شدہ ڈیجیٹل قرض ایپس کی فہرست میں نہیں ہے۔ SECP کے مطابق جو قرض ایپس اس فہرست میں نہیں ہیں، وہ مجاز نہیں ہیں۔",
+    "advice_en": [
+      "Don't install this app.",
+      "Borrow only from apps on SECP's list.",
+      "If it's installed, turn off contacts and photos access in Settings.",
+      "If you face harassment, report it to the authorities."
+    ],
+    "advice_ur": [
+      "یہ ایپ انسٹال نہ کریں۔",
+      "صرف SECP کی فہرست میں شامل ایپس سے قرض لیں۔",
+      "اگر انسٹال ہے تو سیٹنگز میں رابطوں اور تصاویر کی اجازت بند کر دیں۔",
+      "ہراسانی کی صورت میں متعلقہ اداروں کو رپورٹ کریں۔"
+    ]
+  },
+  "meta": {
+    "engine_version": "1.0.0",
+    "rules_version": "2026.12.13",
+    "whitelist_as_of": "2026-09-11",
+    "duration_ms": 0,
+    "generated_at": "2026-12-14T09:00:00Z"
+  }
+}

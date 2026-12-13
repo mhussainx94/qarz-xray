@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "kind": "apk_scan",
+  "app": {
+    "package": "pk.demo.cash",
+    "label": "Demo Cash",
+    "version_name": "3.4.1",
+    "version_code": 341,
+    "min_sdk": 23,
+    "target_sdk": 34,
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.READ_CONTACTS",
+      "android.permission.CAMERA",
+      "android.permission.ACCESS_FINE_LOCATION"
+    ],
+    "sha256": "3b7f1c9a0e5d2f4b6a8c0e1d3f5b7a9c2e4f6a8b0c1d3e5f7a9b2c4d6e8f0a1b",
+    "signed": true,
+    "cert_sha256": [
+      "A1B2C3D4E5F60718293A4B5C6D7E8F90A1B2C3D4E5F60718293A4B5C6D7E8F90"
+    ]
+  },
+  "whitelist": {
+    "status": "LISTED",
+    "entry": {
+      "nbfc": "Demo Finance (Pvt) Ltd",
+      "app_name": "Demo Cash",
+      "aliases": [
+        "ڈیمو کیش"
+      ],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=pk.demo.cash",
+      "package_id": "pk.demo.cash",
+      "signing_cert_sha256": null
+    },
+    "score": 100.0,
+    "similar_to": null,
+    "suggestions": []
+  },
+  "findings": [
+    {
+      "id": "READ_CONTACTS",
+      "permission": "android.permission.READ_CONTACTS",
+      "tier": "restricted",
+      "category": "contacts",
+      "icon": "users",
+      "title_en": "Reads your contact list",
+      "title_ur": "آپ کے رابطوں کی فہرست پڑھتی ہے",
+      "why_en": "Illegal lenders use contact lists to pressure borrowers through family and friends. SECP rules restrict lending apps from accessing contacts.",
+      "why_ur": "غیر قانونی قرض ایپس رابطوں کی فہرست کے ذریعے رشتہ داروں اور دوستوں سے دباؤ ڈلواتی ہیں۔ SECP کے قواعد کے مطابق قرض ایپس کے لیے رابطوں تک رسائی پر پابندی ہے۔",
+      "source": "secp"
+    },
+    {
+      "id": "CAMERA",
+      "permission": "android.permission.CAMERA",
+      "tier": "explain",
+      "category": "camera",
+      "icon": "camera",
+      "title_en": "Uses your camera",
+      "title_ur": "آپ کا کیمرہ استعمال کرتی ہے",
+      "why_en": "Usually used for CNIC photos and selfie checks during sign-up. Common in approved apps.",
+      "why_ur": "عام طور پر رجسٹریشن کے وقت شناختی کارڈ کی تصویر اور سیلفی کے لیے استعمال ہوتا ہے۔ منظور شدہ ایپس میں یہ عام بات ہے۔",
+      "source": "model"
+    },
+    {
+      "id": "ACCESS_FINE_LOCATION",
+      "permission": "android.permission.ACCESS_FINE_LOCATION",
+      "tier": "explain",
+      "category": "location",
+      "icon": "map-pin",
+      "title_en": "Knows your exact location",
+      "title_ur": "آپ کی درست لوکیشن جانتی ہے",
+      "why_en": "Lenders sometimes use location to check identity, but it also shows where you live and work.",
+      "why_ur": "قرض دینے والے کبھی کبھار شناخت کی تصدیق کے لیے لوکیشن لیتے ہیں، مگر اس سے یہ بھی پتا چلتا ہے کہ آپ کہاں رہتے اور کام کرتے ہیں۔",
+      "source": "model"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "upload_contacts",
+      "severity": "high",
+      "icon": "upload",
+      "title_en": "Can upload your whole contact list",
+      "title_ur": "آپ کے تمام رابطوں کی فہرست اپ لوڈ کر سکتی ہے",
+      "why_en": "Once uploaded, your contacts are out of your control.",
+      "why_ur": "ایک بار اپ لوڈ ہونے کے بعد آپ کے رابطے آپ کے اختیار میں نہیں رہتے۔",
+      "source": "model",
+      "triggered_by": [
+        "READ_CONTACTS",
+        "INTERNET"
+      ]
+    }
+  ],
+  "other_permissions": [
+    "android.permission.INTERNET"
+  ],
+  "verdict": {
+    "level": "ORANGE",
+    "reason": "LISTED_RISKY",
+    "score": 44,
+    "title_en": "Approved, but asks for access SECP restricts",
+    "title_ur": "منظور شدہ ہے، مگر وہ اجازتیں مانگتی ہے جن پر SECP نے پابندی لگائی ہے",
+    "summary_en": "This app is on SECP's approved list, but it asks for permissions that can expose your contacts, photos or messages. Check the list below before you allow them.",
+    "summary_ur": "یہ ایپ SECP کی منظور شدہ فہرست میں شامل ہے، مگر یہ ایسی اجازتیں مانگتی ہے جن سے آپ کے رابطے، تصاویر یا پیغامات دوسروں تک پہنچ سکتے ہیں۔ اجازت دینے سے پہلے نیچے دی گئی فہرست دیکھ لیں۔",
+    "advice_en": [
+      "If you install it, don't allow access to your contacts, photos or messages.",
+      "If it's installed, turn off contacts and photos access in Settings.",
+      "If you face harassment, report it to the authorities."
+    ],
+    "advice_ur": [
+      "اگر آپ اسے انسٹال کریں تو رابطوں، تصاویر یا پیغامات تک رسائی کی اجازت نہ دیں۔",
+      "اگر انسٹال ہے تو سیٹنگز میں رابطوں اور تصاویر کی اجازت بند کر دیں۔",
+      "ہراسانی کی صورت میں متعلقہ اداروں کو رپورٹ کریں۔"
+    ]
+  },
+  "meta": {
+    "engine_version": "1.0.0",
+    "rules_version": "2026.12.13",
+    "whitelist_as_of": "2026-09-11",
+    "duration_ms": 0,
+    "generated_at": "2026-12-14T09:00:00Z"
+  }
+}

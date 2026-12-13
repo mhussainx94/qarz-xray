@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "kind": "apk_scan",
+  "app": {
+    "package": "pk.sample.pay",
+    "label": "Sample Pay",
+    "version_name": "2.0",
+    "version_code": 20,
+    "min_sdk": 26,
+    "target_sdk": 35,
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.CAMERA",
+      "android.permission.ACCESS_COARSE_LOCATION"
+    ],
+    "sha256": "7e2a9c4b1d6f3a8e0c5b2d7f4a9e1c6b3d8f0a5c2e7b4d9f1a6c3e8b0d5f2a7c",
+    "signed": true,
+    "cert_sha256": [
+      "0F1E2D3C4B5A69788796A5B4C3D2E1F00F1E2D3C4B5A69788796A5B4C3D2E1F0"
+    ]
+  },
+  "whitelist": {
+    "status": "LISTED",
+    "entry": {
+      "nbfc": "Sample Credit Ltd",
+      "app_name": "Sample Pay",
+      "aliases": [],
+      "category": "other",
+      "play_store_url": "https://play.google.com/store/apps/details?id=pk.sample.pay",
+      "package_id": "pk.sample.pay",
+      "signing_cert_sha256": null
+    },
+    "score": 100.0,
+    "similar_to": null,
+    "suggestions": []
+  },
+  "findings": [
+    {
+      "id": "CAMERA",
+      "permission": "android.permission.CAMERA",
+      "tier": "explain",
+      "category": "camera",
+      "icon": "camera",
+      "title_en": "Uses your camera",
+      "title_ur": "آپ کا کیمرہ استعمال کرتی ہے",
+      "why_en": "Usually used for CNIC photos and selfie checks during sign-up. Common in approved apps.",
+      "why_ur": "عام طور پر رجسٹریشن کے وقت شناختی کارڈ کی تصویر اور سیلفی کے لیے استعمال ہوتا ہے۔ منظور شدہ ایپس میں یہ عام بات ہے۔",
+      "source": "model"
+    },
+    {
+      "id": "ACCESS_COARSE_LOCATION",
+      "permission": "android.permission.ACCESS_COARSE_LOCATION",
+      "tier": "explain",
+      "category": "location",
+      "icon": "map",
+      "title_en": "Knows your approximate location",
+      "title_ur": "آپ کی اندازاً لوکیشن جانتی ہے",
+      "why_en": "Shows roughly which area you are in.",
+      "why_ur": "اس سے اندازہ ہوتا ہے کہ آپ کس علاقے میں ہیں۔",
+      "source": "model"
+    }
+  ],
+  "capabilities": [],
+  "other_permissions": [
+    "android.permission.INTERNET"
+  ],
+  "verdict": {
+    "level": "GREEN",
+    "reason": "LISTED_CLEAN",
+    "score": 10,
+    "title_en": "Approved, and its permissions look normal",
+    "title_ur": "منظور شدہ ہے، اور اس کی اجازتیں عام لگتی ہیں",
+    "summary_en": "This app is on SECP's approved list and asks only for common permissions.",
+    "summary_ur": "یہ ایپ SECP کی منظور شدہ فہرست میں شامل ہے اور صرف عام اجازتیں مانگتی ہے۔",
+    "advice_en": [
+      "Install approved apps only from their official Play Store links.",
+      "Read the loan amount, fees and repayment date carefully before you borrow."
+    ],
+    "advice_ur": [
+      "منظور شدہ ایپس صرف ان کے سرکاری پلے اسٹور لنک سے انسٹال کریں۔",
+      "قرض لینے سے پہلے رقم، فیس اور واپسی کی تاریخ غور سے پڑھ لیں۔"
+    ]
+  },
+  "meta": {
+    "engine_version": "1.0.0",
+    "rules_version": "2026.12.13",
+    "whitelist_as_of": "2026-09-11",
+    "duration_ms": 0,
+    "generated_at": "2026-12-14T09:00:00Z"
+  }
+}
