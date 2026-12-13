@@ -111,3 +111,14 @@ def apk_files() -> SimpleNamespace:
         many_entries=make_many_entries,
         bomb=make_bomb,
     )
+
+
+# --------------------------------------------------------------------------- core data
+
+
+@pytest.fixture(scope="session")
+def whitelist():
+    """The fictional whitelist from tests/fixtures/whitelist_fake.json (TEST_PLAN §4.1)."""
+    from qarzxray.whitelist import load_whitelist
+
+    return load_whitelist(FIXTURES_DIR / "whitelist_fake.json")
