@@ -395,7 +395,7 @@ Base path `/api`. JSON only. Same origin as the web UI (no CORS needed).
 | 415 | `NOT_AN_APK` | Missing ZIP magic bytes, empty file |
 | 422 | `SUSPICIOUS_ARCHIVE` | > 20,000 entries or > 1 GB total uncompressed size |
 | 422 | `UNREADABLE_APK` | No/invalid `AndroidManifest.xml`, androguard failure |
-| 429 | `RATE_LIMITED` | Only if F-18 is built |
+| 429 | `RATE_LIMITED` | All scan slots busy (`config.MAX_CONCURRENT_SCANS`); per-IP limit only if F-18 is built |
 | 500 | `INTERNAL` | Anything else (logged server-side, generic message to client) |
 
 **Security headers** on every response: `Content-Security-Policy: default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
@@ -610,9 +610,9 @@ This table is the copy deck. `verdict.*`, `cap.*`, `advice.*` and `error.*` (exc
 
 | Threat | Control |
 |---|---|
-| Malicious APK exploits the server | Never install/execute/decompile; manifest parse only; run parse in a worker thread with a 30 s timeout |
+| Malicious APK exploits the server | Never install/execute/decompile; manifest parse only; run parse in a worker thread with a 30 s timeout; at most 4 scans at once (a timed-out thread keeps its slot until it ends) |
 | Huge upload / disk exhaustion | Stream to temp file, abort at 100 MB, `413` |
-| Zip bomb / archive abuse | Read central directory only: max 20,000 entries, max 1 GB declared uncompressed size |
+| Zip bomb / archive abuse | Read ZIP headers only (central directory and local headers, larger size wins): max 20,000 entries, max 1 GB declared uncompressed size, max 64 MB for each entry the parser inflates (manifest, `resources.arsc`, `META-INF/*`) |
 | Path traversal via filename | Client filename is never used on disk; `tempfile.NamedTemporaryFile` in a private temp dir |
 | Leftover uploads (privacy) | Delete in `finally`; startup cleans the temp dir; test asserts no files remain |
 | XSS via app label / package name (attacker-controlled) | UI builds DOM with `textContent` only — never `innerHTML` with data; strict CSP |

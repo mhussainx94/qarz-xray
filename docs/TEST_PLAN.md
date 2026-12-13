@@ -264,11 +264,71 @@ Log defects as GitHub issues with the bug-report template (steps, expected, actu
 
 ## 10. Test summary (fill in before submission)
 
+Filled in during Phase 4 (14 Dec 2026). Manual rows are re-checked on demo day.
+
 | Metric | Value |
 |---|---|
-| Automated tests | ___ passed / ___ total |
-| Coverage (`qarzxray/`) | ___ % |
-| P0 manual tests | ___ / ___ passed |
-| Real APKs tested | ___ |
-| Open defects | S1 ___ · S2 ___ · S3 ___ |
-| Lighthouse (mobile) | Accessibility ___ · Best Practices ___ |
+| Automated tests | 408 passed / 408 total (400 unit + API, 8 E2E with `pytest -m e2e`) |
+| Coverage (`qarzxray/`) | 100 % (`api/` also 100 %) |
+| P0 manual tests | 0 / 9 signed off on a phone yet; automated stand-ins pass for TC-51, TC-55 (360 px, Chromium) and TC-63 |
+| Real APKs tested | 2 minimal demo APKs (manifest only, unsigned): `demo-red.apk` → RED `NOT_LISTED` 100; `demo-clean-unlisted.apk` → RED `NOT_LISTED` 70. No store APK yet. |
+| Open defects | S1 0 · S2 0 · S3 0 (2 security gaps found in the threat review, both fixed) |
+| Lighthouse (mobile) | not run yet (manual, TC-59) |
+
+### 10.1 Automated test map
+
+| Test cases | Where |
+|---|---|
+| TC-01–04, 06–09, 33 (similarity) | `tests/unit/test_whitelist.py` |
+| TC-05, 10, 12–19, 41–45, 52 (API) | `tests/api/test_api.py` |
+| TC-11, 20 (automated part) | `tests/unit/test_real_parser.py` — real androguard parse of APKs zipped from committed binary manifests (`tests/fixtures/axml/`) |
+| TC-12, 13, 15–17 (parser level) | `tests/unit/test_apk_parser.py` |
+| TC-21–28 | `tests/unit/test_rules.py` |
+| TC-29–37, 40 | `tests/unit/test_verdict.py` (TC-37 is a Hypothesis property test), `tests/unit/test_scanner.py` |
+| TC-38, 39 | `tests/unit/test_wording.py` (rules YAML, `explain.py`, API errors, CLI texts, `web/i18n/*.json`) |
+| TC-46, 47, 48, 51, 52 (browser) | `tests/e2e/test_smoke.py` (+ a real APK upload end to end) |
+| TC-47 (data), TC-52 (static) | `tests/unit/test_samples.py`, `tests/unit/test_web.py` |
+| TC-60–62 | `tests/unit/test_cli.py` |
+| TC-68 | CI gitleaks job — Phase 5 |
+
+### 10.2 Threat review (SPEC §7)
+
+| Threat | Control in the code | Result |
+|---|---|---|
+| Malicious APK exploits the server | `apk_parser` uses androguard's `APK` class only (no `AnalyzeAPK`, no dex); parse runs in a worker thread with a 30 s timeout | **Gap fixed:** a timed-out thread cannot be killed, so hostile uploads could fill the thread pool. Now at most `MAX_CONCURRENT_SCANS` (4) scans run; a thread keeps its slot until it really ends; extra scans get 429 `RATE_LIMITED` |
+| Huge upload / disk exhaustion | Streaming multipart reader; declared `Content-Length` and running byte count both capped at 100 MB + overhead | OK (TC-14 and streamed-padding tests) |
+| Zip bomb / archive abuse | Header checks before parsing: ≤ 20,000 entries, ≤ 1 GB declared | **Gap fixed:** androguard's ZIP reader (apkInspector) inflates up to the larger of the local-header and central-directory sizes; we read only the central directory. Now both are read, and the entries the parser inflates (manifest, `resources.arsc`, `META-INF/*`) may declare at most 64 MB each |
+| Path traversal via filename | `NamedTemporaryFile(prefix="upload-")` in a private 0700 folder; client filename never used | OK (`../../etc/evil name.apk` test) |
+| Leftover uploads | `finally` deletes; startup cleans `upload-*`; on timeout the file is deleted while the thread finishes (it already holds the bytes in memory) | OK (TC-18, timeout and slot tests) |
+| XSS via label / package | DOM built with `createElement`/`textContent`; strict CSP; no inline script/style | OK (TC-52 API, real-parser, static and browser tests) |
+| Error leakage | Global handler returns generic `INTERNAL` | OK (TC-42) |
+| Secrets in repo | None needed; `.gitignore` | gitleaks job pending (Phase 5) |
+| False accusation | Factual copy; forbidden-words test over every text source | OK (TC-38) |
+| Stale whitelist | "As of" date on home, lookup card, report, CLI | OK (TC-46 checks the date) |
+| Clickjacking | `frame-ancestors 'none'` | OK (TC-43) |
+
+Residual risks (accepted for the hackathon): no per-IP rate limit (F-18 not built), so many parallel 100 MB uploads can still use bandwidth and disk until each is refused; androguard may hold up to ~64 MB per parsed entry in memory per scan.
+
+### 10.3 Remaining manual tests (exact steps)
+
+Run `qarzxray serve --host 0.0.0.0 --port 8000` on the laptop unless a step says otherwise.
+
+- [ ] **TC-11** (P0) Pull an approved app: `adb shell pm path <pkg>` → `adb pull <path> demo-apks/demo-green.apk`; `qarzxray scan demo-apks/demo-green.apk --json` → package, label, versions, permissions and a certificate fingerprint are present.
+- [ ] **TC-20** (P0) `qarzxray scan-dir demo-apks --out real-apks.csv` with 5 APKs of different sizes → every row has a verdict or an error code; none takes > 30 s.
+- [ ] **TC-49** (P0) Phone, Chrome, `http://<laptop-ip>:8000` → اردو → Try a sample → each sample: no clipped or overlapping text; package name and SHA-256 in Technical details read left-to-right.
+- [ ] **TC-50** (P1) DevTools → Network → Slow 3G → scan an APK → step list shows, the scan button cannot be pressed twice.
+- [ ] **TC-51** (P0) Stop the server, check an app name → "Can't reach the checker", Try again, Try a sample works.
+- [ ] **TC-53** (P1) Report → Share on WhatsApp → message has app label, verdict, list date and the project link only.
+- [ ] **TC-54** (P1) Report → Technical details → package, version, SDKs, SHA-256, certificate, flagged and other permissions.
+- [ ] **TC-55** (P0) Phone at 360 px: every screen, no sideways scrolling, buttons easy to tap.
+- [ ] **TC-56** (P1) Keyboard only: Tab to the box, type, Enter; Tab to "Scan an APK file", Enter opens the picker; Space on Technical details; Enter on the language toggle.
+- [ ] **TC-57** (P2) TalkBack/NVDA: after a scan the verdict title is read out.
+- [ ] **TC-58** (P1) Android Chrome → menu → Add to Home screen → icon and name "Qarz X-Ray", opens without the browser bar.
+- [ ] **TC-59** (P1) Chrome DevTools → Lighthouse → Mobile → Accessibility ≥ 90, Best Practices ≥ 90.
+- [ ] **TC-63** (P0) `qarzxray serve` → `http://127.0.0.1:8000` shows the home screen.
+- [ ] **TC-64** (P1) `time curl -s "http://127.0.0.1:8000/api/lookup?q=Test"` → < 300 ms (measured in Phase 4: 215 ms max, cold).
+- [ ] **TC-65** (P1) Scan a ~50 MB APK → ≤ 5 s.
+- [ ] **TC-66** (P0) Wi-Fi off: open the app, Try a sample, check a name, scan a demo APK — all work.
+- [ ] **TC-67** (P0) Fresh clone into a new folder, follow only the README → running in ≤ 5 min.
+- [ ] **TC-69** (P1) `docker build -t qarzxray .` and `docker run -p 8000:8000 qarzxray` → UI reachable.
+- [ ] **TC-70** (P0) Repo public, LICENSE, README sections, acknowledgements (§9).
