@@ -8,3 +8,5 @@ Qarz X-Ray tells you, in Urdu or English, whether a loan app is on SECP's offici
 > Design: [docs/SPEC.md](docs/SPEC.md) · Test plan: [docs/TEST_PLAN.md](docs/TEST_PLAN.md)
 
 Licensed under the [MIT License](LICENSE).
+
+-----
