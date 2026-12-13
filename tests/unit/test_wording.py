@@ -1,0 +1,112 @@
+"""Wording and bilingual completeness across server-side texts.
+
+TC-38: no user-facing string contains a forbidden word (SPEC §3.3).
+TC-39: every finding, capability, verdict and status text has non-empty EN and UR text.
+The web i18n files join these tests in Phase 3.
+"""
+
+from __future__ import annotations
+
+import ast
+import re
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
+
+import pytest
+import yaml
+
+from qarzxray import config, explain
+from qarzxray.explain import REASON_LEVEL, status_text, verdict_text
+from qarzxray.models import WhitelistEntry, WhitelistStatus
+
+URDU = re.compile(r"[؀-ۿ]")
+EXPLAIN_SOURCE = Path(explain.__file__)
+
+
+def _strings(node: Any) -> Iterator[str]:
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, dict):
+        for value in node.values():
+            yield from _strings(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _strings(value)
+
+
+def _explain_literals() -> list[str]:
+    tree = ast.parse(EXPLAIN_SOURCE.read_text(encoding="utf-8"))
+    return [
+        n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)
+    ]
+
+
+def _generated_texts() -> list[str]:
+    entry = WhitelistEntry(nbfc="N", app_name="A", category="nano")
+    texts: list[str] = []
+    for reason, level in REASON_LEVEL.items():
+        for kwargs in ({}, {"app_name": "A", "similar_name": "B"}, {"secp_restricted": False}):
+            texts.extend(_strings(verdict_text(level, reason, **kwargs)))
+    for status in WhitelistStatus:
+        texts.extend(status_text(status, entry).values())
+        texts.extend(status_text(status).values())
+    return texts
+
+
+def _forbidden_in(text: str) -> list[str]:
+    lowered = text.casefold()
+    return [word for word in config.FORBIDDEN_WORDS if word.casefold() in lowered]
+
+
+# --------------------------------------------------------------------------- TC-38
+
+
+def test_tc38_rules_yaml_has_no_forbidden_words() -> None:
+    data = yaml.safe_load(config.RULES_PATH.read_text(encoding="utf-8"))
+    hits = {text: _forbidden_in(text) for text in _strings(data) if _forbidden_in(text)}
+    assert hits == {}
+
+
+def test_tc38_explain_module_has_no_forbidden_words() -> None:
+    hits = {
+        t: _forbidden_in(t) for t in _explain_literals() + _generated_texts() if _forbidden_in(t)
+    }
+    assert hits == {}
+
+
+@pytest.mark.parametrize("word", config.FORBIDDEN_WORDS)
+def test_tc38_detector_catches_each_word(word: str) -> None:
+    assert _forbidden_in(f"x {word.upper()} y") == [word]
+
+
+# --------------------------------------------------------------------------- TC-39
+
+
+def _assert_pair(en: str, ur: str, where: str) -> None:
+    assert en.strip(), f"{where}: empty English"
+    assert ur.strip(), f"{where}: empty Urdu"
+    assert URDU.search(ur), f"{where}: Urdu text has no Urdu letters"
+    assert not URDU.search(en), f"{where}: English text contains Urdu letters"
+
+
+def test_tc39_findings_and_capabilities_are_bilingual(rules) -> None:
+    for item in [*rules.permissions, *rules.capabilities]:
+        _assert_pair(item.title_en, item.title_ur, f"{item.id}.title")
+        _assert_pair(item.why_en, item.why_ur, f"{item.id}.why")
+
+
+@pytest.mark.parametrize("reason", list(REASON_LEVEL))
+@pytest.mark.parametrize("kwargs", [{}, {"app_name": "A", "similar_name": "B"}])
+def test_tc39_verdicts_are_bilingual(reason, kwargs) -> None:
+    text = verdict_text(REASON_LEVEL[reason], reason, **kwargs)
+    _assert_pair(text["title_en"], text["title_ur"], f"{reason}.title")
+    _assert_pair(text["summary_en"], text["summary_ur"], f"{reason}.summary")
+    for en, ur in zip(text["advice_en"], text["advice_ur"], strict=True):
+        _assert_pair(en, ur, f"{reason}.advice")
+
+
+@pytest.mark.parametrize("status", list(WhitelistStatus))
+def test_tc39_status_texts_are_bilingual(status) -> None:
+    text = status_text(status)
+    _assert_pair(text["status_text_en"], text["status_text_ur"], str(status))
