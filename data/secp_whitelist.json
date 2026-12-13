@@ -1,12 +1,319 @@
 {
   "meta": {
-    "source": "SECP — White List of Digital Lending Apps",
+    "source": "SECP — Digital Lending App White List",
     "source_url": "https://www.secp.gov.pk/document/digital-lending-apps-being-run-and-administered-by-duly-licensed-lending-nbfcs/",
-    "as_of": "2026-09-11",
+    "as_of": "2026-09-29",
     "pdf_filename": "Name-of-Digital-Applications-run-by-the-Lending-NBFC-September-29-2026.pdf",
-    "retrieved_on": null,
+    "retrieved_on": "2026-12-14",
     "curated_by": "Muhammad Hussain",
-    "notes": "Entries are copied by hand from SECP's official PDF. Package IDs come from the official Play Store links SECP lists. Set retrieved_on to the date you downloaded the PDF."
+    "notes": "30 apps copied from SECP's PDF (17 nano, 13 other). Package IDs taken from the Play Store links embedded in the PDF. 10 apps have no package ID because SECP links to a Play Store search, a website, or nothing (Daira, QarzMitra, Fori Raqam, Edufi, Taleem Connect, NeemPaymenow, Nova Finance, Baadmay, Shaamilkar Tajir, Bunyaad Finance): name lookups still work for them, APK matching does not until a package ID is added. Aliases are spelling variants added by hand."
   },
-  "entries": []
+  "entries": [
+    {
+      "nbfc": "JingleCred Digital Financial Services Limited",
+      "app_name": "Paisayaar",
+      "aliases": [
+        "Paisa Yaar"
+      ],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.personale.credit.carry.cash.loan.paisaya",
+      "package_id": "com.personale.credit.carry.cash.loan.paisaya",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "4Sight Finance Services (Private) Limited",
+      "app_name": "Aitemaad",
+      "aliases": [],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.aitemaad.safe.money.credit.cash.easy.loan",
+      "package_id": "com.aitemaad.safe.money.credit.cash.easy.loan",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Walee Financial Services (Private) Limited",
+      "app_name": "Hakeem",
+      "aliases": [],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.waleefinancialservices.hakeem",
+      "package_id": "com.waleefinancialservices.hakeem",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Pakisnova Microfinance Company (Private) Limited",
+      "app_name": "Fauri Cash",
+      "aliases": [
+        "FauriCash"
+      ],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.fauricash.credit.loan&hl=en",
+      "package_id": "com.fauricash.credit.loan",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Goldlion Financial (Private) Limited",
+      "app_name": "SmartQarza",
+      "aliases": [
+        "Smart Qarza"
+      ],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.creditcat.tech.app&hl=en&gl=US",
+      "package_id": "com.creditcat.tech.app",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "JazzCash (Private) Limited",
+      "app_name": "JazzCash",
+      "aliases": [
+        "Jazz Cash"
+      ],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.techlogix.mobilinkcustomer&hl=en",
+      "package_id": "com.techlogix.mobilinkcustomer",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Zanda Financials (Private) Limited",
+      "app_name": "Money Tap",
+      "aliases": [
+        "MoneyTap"
+      ],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.dhan.quick.udhaar.tap.game.jaldi.paisa.borrow&hl=en",
+      "package_id": "com.dhan.quick.udhaar.tap.game.jaldi.paisa.borrow",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "VisionCred Financial Services (Private) Limited",
+      "app_name": "Pakcredit",
+      "aliases": [
+        "Pak Credit"
+      ],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.loan.easy.cash.pakcredit.paisa.dhan.tez.dhan&hl=en",
+      "package_id": "com.loan.easy.cash.pakcredit.paisa.dhan.tez.dhan",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Finleap Financial Services (Private) Limited",
+      "app_name": "Daira",
+      "aliases": [],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/search?q=daira&c=apps&hl=en",
+      "package_id": null,
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Easy Finance (Private) Limited",
+      "app_name": "Loan Lado",
+      "aliases": [
+        "LoanLado"
+      ],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/datasafety?id=com.personal.loan.loanlado.credit.easy.jazz.online.cash",
+      "package_id": "com.personal.loan.loanlado.credit.easy.jazz.online.cash",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Bluesky Financial Services (Private) Limited",
+      "app_name": "CashBazar",
+      "aliases": [
+        "Cash Bazar"
+      ],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=cash.bazar.pk.credit&hl=en-gb&gl=pk",
+      "package_id": "cash.bazar.pk.credit",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Awami Financials (Private) Limited",
+      "app_name": "Sahara",
+      "aliases": [],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=app.pk.sahara&hl=en",
+      "package_id": "app.pk.sahara",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Quark Financials Pakistan (Private) Limited",
+      "app_name": "PaisaGhur",
+      "aliases": [
+        "Paisa Ghur"
+      ],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.loan.cash.easy.paisaghur&hl=en",
+      "package_id": "com.loan.cash.easy.paisaghur",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Fintech Gharana Financial (Private) Limited",
+      "app_name": "QarzMitra",
+      "aliases": [
+        "Qarz Mitra"
+      ],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/search?q=qarzmitra&c=apps&hl=en",
+      "package_id": null,
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Foremost Financials Services Limited",
+      "app_name": "ForiQarz",
+      "aliases": [
+        "Fori Qarz"
+      ],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.foriqarz.cash.online.easy&hl=en-gb&gl=pk",
+      "package_id": "com.foriqarz.cash.online.easy",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Ishtirak Microfinance (Private) Limited",
+      "app_name": "Ishtirak",
+      "aliases": [],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.ishtirak.pay&hl=en",
+      "package_id": "com.ishtirak.pay",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Original Khaata Financial Services (Private) Limited",
+      "app_name": "Fori Raqam",
+      "aliases": [
+        "ForiRaqam"
+      ],
+      "category": "nano",
+      "play_store_url": null,
+      "package_id": null,
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Tez Financial Services Limited",
+      "app_name": "ZoodPay",
+      "aliases": [
+        "ZoodMall",
+        "ZoodPay & ZoodMall"
+      ],
+      "category": "other",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.zoodel.kz",
+      "package_id": "com.zoodel.kz",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "QistBazaar (Private) Limited",
+      "app_name": "QistBazaar",
+      "aliases": [
+        "Qist Bazaar"
+      ],
+      "category": "other",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.tech.qistbazar",
+      "package_id": "com.tech.qistbazar",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "CreditBook Financial Services Limited",
+      "app_name": "Tijara",
+      "aliases": [],
+      "category": "other",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.creditbookpk.creditbook",
+      "package_id": "com.creditbookpk.creditbook",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Edufi Financial Services (Private) Limited",
+      "app_name": "Edufi",
+      "aliases": [],
+      "category": "other",
+      "play_store_url": "https://play.google.com/store/search?q=edufi&c=apps&hl=en",
+      "package_id": null,
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Taleem Finance Company Limited",
+      "app_name": "Taleem Connect",
+      "aliases": [],
+      "category": "other",
+      "play_store_url": "https://play.google.com/store/search?q=taleem%20connect&c=apps&hl=en",
+      "package_id": null,
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Neem Exponential Financial Services (Private) Limited",
+      "app_name": "NeemPaymenow",
+      "aliases": [
+        "Neem Pay",
+        "Neem PayMeNow"
+      ],
+      "category": "other",
+      "play_store_url": "https://play.google.com/store/search?q=neem%20pay&c=apps&hl=en",
+      "package_id": null,
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Viva Finance (Private) Limited",
+      "app_name": "Nova Finance",
+      "aliases": [],
+      "category": "other",
+      "play_store_url": "https://play.google.com/store/search?q=nova%20finance&c=apps&hl=en",
+      "package_id": null,
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "MG Financial Services Limited",
+      "app_name": "Baadmay",
+      "aliases": [],
+      "category": "other",
+      "play_store_url": "https://play.google.com/store/search?q=Baadmay&c=apps&hl=en",
+      "package_id": null,
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Alif Finance (Private) Limited",
+      "app_name": "Alif Shop",
+      "aliases": [],
+      "category": "other",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.alif_finance.pk",
+      "package_id": "com.alif_finance.pk",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "PalmPay (Private) Limited",
+      "app_name": "Palmpay",
+      "aliases": [
+        "PalmPay"
+      ],
+      "category": "other",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.pakistan.palmpay.pk",
+      "package_id": "com.pakistan.palmpay.pk",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Digi Khata Financial Services (Private) Limited",
+      "app_name": "Digi Khata",
+      "aliases": [
+        "DigiKhata"
+      ],
+      "category": "other",
+      "play_store_url": "https://play.google.com/store/apps/details?id=com.androidapp.digikhata",
+      "package_id": "com.androidapp.digikhata",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Shaamilkar Financial Services (Private) Limited",
+      "app_name": "Shaamilkar Tajir",
+      "aliases": [],
+      "category": "other",
+      "play_store_url": null,
+      "package_id": null,
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Credsys (Private) Limited",
+      "app_name": "Bunyaad Finance",
+      "aliases": [],
+      "category": "other",
+      "play_store_url": null,
+      "package_id": null,
+      "signing_cert_sha256": null
+    }
+  ]
 }
