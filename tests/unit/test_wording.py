@@ -2,12 +2,13 @@
 
 TC-38: no user-facing string contains a forbidden word (SPEC §3.3).
 TC-39: every finding, capability, verdict and status text has non-empty EN and UR text.
-The web i18n files join these tests in Phase 3.
+Phase 3 adds the web interface strings (web/i18n/en.json and ur.json).
 """
 
 from __future__ import annotations
 
 import ast
+import json
 import re
 from collections.abc import Iterator
 from pathlib import Path
@@ -135,3 +136,57 @@ def test_tc39_every_cli_text_is_bilingual() -> None:
 
     for key, (en, ur) in TEXTS.items():
         _assert_pair(en, ur, f"cli.{key}")
+
+
+# --------------------------------------------------------------------------- web i18n (Phase 3)
+
+WEB_I18N = config.WEB_DIR / "i18n"
+# Keys whose value is not in the file's own language on purpose: the toggle names the
+# *other* language, and the score is digits only.
+NOT_IN_OWN_LANGUAGE = {"lang.switch", "report.score"}
+PLACEHOLDER = re.compile(r"\{(\w+)\}")
+
+
+def _web_strings(lang: str) -> dict[str, str]:
+    return json.loads((WEB_I18N / f"{lang}.json").read_text(encoding="utf-8"))
+
+
+def _shown(table: dict[str, str]) -> dict[str, str]:
+    """Keys starting with "_" are notes for translators, never displayed."""
+    return {k: v for k, v in table.items() if not k.startswith("_")}
+
+
+@pytest.mark.parametrize("lang", ["en", "ur"])
+def test_tc38_web_i18n_has_no_forbidden_words(lang: str) -> None:
+    table = _web_strings(lang)
+    assert {k: _forbidden_in(v) for k, v in table.items() if _forbidden_in(v)} == {}
+
+
+def test_tc39_web_i18n_files_have_identical_keys() -> None:
+    en, ur = _web_strings("en"), _web_strings("ur")
+    assert sorted(en) == sorted(ur)
+    assert list(en) == list(ur), "keep both files in the same order for review"
+
+
+def test_tc39_web_i18n_every_key_is_bilingual() -> None:
+    en, ur = _shown(_web_strings("en")), _shown(_web_strings("ur"))
+    for key in en:
+        if key in NOT_IN_OWN_LANGUAGE:
+            assert en[key].strip() and ur[key].strip(), key
+            continue
+        _assert_pair(en[key], ur[key], f"web.{key}")
+
+
+def test_tc39_web_i18n_placeholders_match() -> None:
+    en, ur = _web_strings("en"), _web_strings("ur")
+    for key in _shown(en):
+        assert set(PLACEHOLDER.findall(en[key])) == set(PLACEHOLDER.findall(ur[key])), key
+
+
+def test_tc39_web_i18n_copy_deck_keys_match_spec() -> None:
+    """Interface keys from the SPEC §6.8 copy deck keep their English wording."""
+    en = _web_strings("en")
+    assert en["home.tagline"] == "Check a loan app before it checks you."
+    assert en["trust.source"] == "Official SECP list · as of {date}"
+    assert en["error.offline"] == "Can't reach the checker. Please try again."
+    assert en["action.share"] == "Share on WhatsApp"
