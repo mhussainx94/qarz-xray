@@ -8,8 +8,12 @@ Public API:
 Steps, in this order:
     1. Reject files larger than config.MAX_UPLOAD_BYTES.
     2. Check the first bytes equal config.ZIP_MAGIC.
-    3. Read the ZIP central directory only (zipfile.infolist, nothing decompressed):
-       at most config.MAX_ARCHIVE_ENTRIES entries and config.MAX_UNCOMPRESSED_BYTES in total.
+    3. Read the ZIP headers only (nothing decompressed): at most config.MAX_ARCHIVE_ENTRIES
+       entries and config.MAX_UNCOMPRESSED_BYTES in total. Each entry's size is the larger of
+       its central-directory and local-header values, because androguard's ZIP reader
+       (apkInspector) inflates up to that larger value. Entries the parser inflates
+       (manifest, resources.arsc, META-INF/*) may each declare at most
+       config.MAX_PARSED_ENTRY_BYTES.
     4. Parse with androguard's APK class: package, label, version name/code, min/target SDK,
        requested permissions, signing certificates (SHA-256 of each certificate's DER bytes).
     5. Compute the SHA-256 of the whole file.
@@ -25,6 +29,7 @@ androguard 4.x logs heavily through loguru; silence or lower its logging here.
 from __future__ import annotations
 
 import hashlib
+import struct
 import zipfile
 from collections.abc import Callable
 from pathlib import Path
@@ -39,6 +44,8 @@ from qarzxray.models import AppInfo
 logger.disable("androguard")
 
 MANIFEST_NAME = "AndroidManifest.xml"
+_LOCAL_HEADER = struct.Struct("<4s18xI")  # signature, then uncompressed size at offset 22
+_LOCAL_MAGIC = b"PK\x03\x04"
 _HASH_CHUNK = 1024 * 1024
 
 T = TypeVar("T")
@@ -88,11 +95,34 @@ def check_magic(path: Path) -> None:
         raise NotAnApkError("missing ZIP magic bytes")
 
 
-def check_archive(path: Path) -> None:
-    """Inspect the ZIP central directory only (nothing is decompressed).
+def _is_parsed_entry(name: str) -> bool:
+    """Entries androguard inflates while reading the manifest, label and certificates."""
+    return name in (MANIFEST_NAME, "resources.arsc") or name.startswith("META-INF/")
 
-    Raises SuspiciousArchiveError for too many entries or too much declared uncompressed
-    data, and UnreadableApkError for a broken archive or a missing AndroidManifest.xml.
+
+def _declared_sizes(path: Path, infos: list[zipfile.ZipInfo]) -> list[int]:
+    """Per entry, the larger of the central-directory and local-header uncompressed size."""
+    sizes = []
+    with path.open("rb") as handle:
+        for info in infos:
+            handle.seek(info.header_offset)
+            raw = handle.read(_LOCAL_HEADER.size)
+            if len(raw) < _LOCAL_HEADER.size:
+                raise UnreadableApkError("truncated local header")
+            magic, local_size = _LOCAL_HEADER.unpack(raw)
+            if magic != _LOCAL_MAGIC:
+                raise UnreadableApkError("local header does not match the central directory")
+            sizes.append(max(info.file_size, local_size))
+    return sizes
+
+
+def check_archive(path: Path) -> None:
+    """Inspect the ZIP headers only (nothing is decompressed).
+
+    Raises SuspiciousArchiveError for too many entries, too much declared uncompressed
+    data in total, or a parsed entry (manifest, resources, signatures) declaring more than
+    config.MAX_PARSED_ENTRY_BYTES; UnreadableApkError for a broken archive or a missing
+    AndroidManifest.xml.
     """
     try:
         with zipfile.ZipFile(path) as archive:
@@ -106,6 +136,12 @@ def check_archive(path: Path) -> None:
         raise SuspiciousArchiveError("declared uncompressed size is too large")
     if not any(info.filename == MANIFEST_NAME for info in infos):
         raise UnreadableApkError("no AndroidManifest.xml")
+    sizes = _declared_sizes(path, infos)
+    if sum(sizes) > config.MAX_UNCOMPRESSED_BYTES:
+        raise SuspiciousArchiveError("local headers declare too much uncompressed data")
+    for info, size in zip(infos, sizes, strict=True):
+        if _is_parsed_entry(info.filename) and size > config.MAX_PARSED_ENTRY_BYTES:
+            raise SuspiciousArchiveError(f"{info.filename} declares too much data")
 
 
 def sha256_file(path: Path) -> str:

@@ -24,7 +24,11 @@ MAX_UPLOAD_BYTES = 100 * 1024 * 1024  # 100 MB, enforced while streaming
 UPLOAD_CHUNK_BYTES = 1024 * 1024  # 1 MB read size
 ZIP_MAGIC = b"PK\x03\x04"
 MAX_ARCHIVE_ENTRIES = 20_000
-MAX_UNCOMPRESSED_BYTES = 1024 * 1024 * 1024  # 1 GB declared total in the central directory
+MAX_UNCOMPRESSED_BYTES = 1024 * 1024 * 1024  # 1 GB declared total (local or central size)
+# Entries androguard actually inflates (AndroidManifest.xml, resources.arsc, META-INF/*) may
+# each declare at most this much. Real manifests are well under 1 MB; resources.arsc is
+# rarely above 20 MB. Bounds the parser's memory use per scan.
+MAX_PARSED_ENTRY_BYTES = 64 * 1024 * 1024
 SCAN_TIMEOUT_SECONDS = 30
 # Room for multipart boundaries and part headers on top of the file itself. A request whose
 # declared or streamed body exceeds MAX_UPLOAD_BYTES + this is refused with FILE_TOO_LARGE.

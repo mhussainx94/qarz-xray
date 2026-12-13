@@ -226,3 +226,104 @@ def test_open_failure_is_unreadable(tmp_path: Path, apk_files, fake_androguard) 
     fake_androguard(open_error=MemoryError("androguard blew up"))
     with pytest.raises(UnreadableApkError):
         parse_apk(apk_files.with_manifest(tmp_path))
+
+
+# --------------------------------------------------------------------------- local headers
+# androguard reads ZIP entries with apkInspector, which trusts the LARGER of the local-header
+# and central-directory sizes. A bomb can declare a tiny size in the central directory and a
+# huge one in the local header, so the archive check must read both (SPEC §7 threat review).
+
+
+def _zip_with(tmp_path: Path, entries: dict[str, bytes]) -> Path:
+    import zipfile
+
+    path = tmp_path / "patched.apk"
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, data in entries.items():
+            archive.writestr(name, data)
+    return path
+
+
+def _patch_sizes(path: Path, name: str, size: int, *, local: bool, central: bool) -> None:
+    """Overwrite the declared uncompressed size of one entry in its local and/or central header."""
+    import struct
+    import zipfile
+
+    with zipfile.ZipFile(path) as archive:
+        info = archive.getinfo(name)
+    data = bytearray(path.read_bytes())
+    if local:
+        assert data[info.header_offset : info.header_offset + 4] == b"PK\x03\x04"
+        struct.pack_into("<I", data, info.header_offset + 22, size)
+    if central:
+        marker = b"PK\x01\x02"
+        offset = data.find(marker)
+        while offset != -1:
+            name_len = struct.unpack_from("<H", data, offset + 28)[0]
+            if data[offset + 46 : offset + 46 + name_len] == name.encode():
+                struct.pack_into("<I", data, offset + 24, size)
+                break
+            offset = data.find(marker, offset + 4)
+    path.write_bytes(bytes(data))
+
+
+def test_local_header_bomb_is_suspicious(tmp_path: Path, monkeypatch) -> None:
+    path = _zip_with(tmp_path, {"AndroidManifest.xml": b"x" * 100})
+    _patch_sizes(path, "AndroidManifest.xml", 1_500_000_000, local=True, central=False)
+    monkeypatch.setattr(apk_parser, "read_manifest", _never_called)
+    with pytest.raises(SuspiciousArchiveError):
+        apk_parser.parse_apk(path)
+
+
+def test_oversized_manifest_entry_is_suspicious(tmp_path: Path, monkeypatch) -> None:
+    path = _zip_with(tmp_path, {"AndroidManifest.xml": b"x" * 100})
+    size = config.MAX_PARSED_ENTRY_BYTES + 1
+    _patch_sizes(path, "AndroidManifest.xml", size, local=True, central=True)
+    monkeypatch.setattr(apk_parser, "read_manifest", _never_called)
+    with pytest.raises(SuspiciousArchiveError):
+        apk_parser.parse_apk(path)
+
+
+@pytest.mark.parametrize("name", ["resources.arsc", "META-INF/CERT.RSA"])
+def test_oversized_parsed_entries_are_suspicious(tmp_path: Path, monkeypatch, name) -> None:
+    path = _zip_with(tmp_path, {"AndroidManifest.xml": b"x", name: b"y" * 100})
+    _patch_sizes(path, name, config.MAX_PARSED_ENTRY_BYTES + 1, local=True, central=True)
+    monkeypatch.setattr(apk_parser, "read_manifest", _never_called)
+    with pytest.raises(SuspiciousArchiveError):
+        apk_parser.parse_apk(path)
+
+
+def test_large_entries_that_are_never_parsed_are_allowed(tmp_path: Path) -> None:
+    """Big assets or dex files are normal; only the declared total limit applies to them."""
+    path = _zip_with(tmp_path, {"AndroidManifest.xml": b"x", "assets/big.bin": b"z" * 100})
+    big = config.MAX_PARSED_ENTRY_BYTES * 4
+    _patch_sizes(path, "assets/big.bin", big, local=True, central=True)
+    apk_parser.check_archive(path)  # no exception
+
+
+def _move_local_header_offset(path: Path, new_offset: int) -> None:
+    """Point the (only) central-directory entry at another offset."""
+    import struct
+
+    data = bytearray(path.read_bytes())
+    central = data.find(b"PK\x01\x02")
+    struct.pack_into("<I", data, central + 42, new_offset)
+    path.write_bytes(bytes(data))
+
+
+def test_local_header_that_does_not_match_is_unreadable(tmp_path: Path) -> None:
+    path = _zip_with(tmp_path, {"AndroidManifest.xml": b"x" * 100})
+    _move_local_header_offset(path, 4)  # inside the real header: no "PK\x03\x04" there
+    with pytest.raises(UnreadableApkError):
+        apk_parser.check_archive(path)
+
+
+def test_truncated_local_header_is_unreadable(tmp_path: Path) -> None:
+    path = _zip_with(tmp_path, {"AndroidManifest.xml": b"x" * 100})
+    _move_local_header_offset(path, path.stat().st_size - 10)
+    with pytest.raises(UnreadableApkError):
+        apk_parser.check_archive(path)
+
+
+def _never_called(path):
+    raise AssertionError("androguard must not be reached")
