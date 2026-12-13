@@ -600,6 +600,5 @@ export function aboutView(meta, opts) {
     block(t("about.privacy_title"), t("about.privacy_body")),
     block(t("about.open_source_title"), t("about.open_source_body"), [link(PROJECT_URL, t("about.code_link"))]),
     block(t("about.credits_title"), t("about.credits_body")),
-    el("p", { class: "muted", text: t("footer.disclaimer") }),
   ]);
 }
