@@ -872,12 +872,23 @@ html[lang="ur"] .tag {
 }
 
 .advice {
+  counter-reset: advice;
   display: grid;
   gap: var(--space-2);
-  padding-inline-start: var(--space-5);
+  padding: 0;
+  list-style: none;
 }
 
-.advice li::marker {
+/* Grid-based numbers instead of ::marker, so they sit on the right in Urdu. */
+.advice li {
+  counter-increment: advice;
+  display: grid;
+  grid-template-columns: 1.75em 1fr;
+  align-items: baseline;
+}
+
+.advice li::before {
+  content: counter(advice) ".";
   font-family: var(--font-en);
   font-weight: 700;
   color: var(--brand-900);
