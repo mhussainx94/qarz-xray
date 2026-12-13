@@ -122,3 +122,11 @@ def whitelist():
     from qarzxray.whitelist import load_whitelist
 
     return load_whitelist(FIXTURES_DIR / "whitelist_fake.json")
+
+
+@pytest.fixture(scope="session")
+def rules():
+    """The real rules file data/permission_rules.yaml."""
+    from qarzxray.rules import load_rules
+
+    return load_rules()
