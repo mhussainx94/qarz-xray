@@ -11,6 +11,8 @@ Every response carries the security headers listed in SPEC §4. A global excepti
 returns {"error": {"code", "message_en", "message_ur"}} and never a traceback.
 The scan runs in a worker thread with config.SCAN_TIMEOUT_SECONDS as the limit; a scan that
 runs out of time is reported as UNREADABLE_APK (SPEC §4 has no separate timeout code).
+A timed-out thread cannot be stopped, so it keeps its slot until it really ends; at most
+config.MAX_CONCURRENT_SCANS scans run at once and further scans get 429 RATE_LIMITED.
 The interactive API docs are disabled: they load scripts from a CDN (no-network rule).
 """
 
@@ -74,9 +76,27 @@ class SecurityHeadersMiddleware:
         await self.app(scope, receive, send_with_headers)
 
 
+class ScanSlots:
+    """Counts running scan threads (event-loop only, so no lock is needed)."""
+
+    def __init__(self, limit: int) -> None:
+        self.limit = limit
+        self.busy = 0
+
+    def try_take(self) -> bool:
+        if self.busy >= self.limit:
+            return False
+        self.busy += 1
+        return True
+
+    def release(self) -> None:
+        self.busy = max(0, self.busy - 1)
+
+
 def create_app(upload_dir: Path | None = None) -> FastAPI:
     """Build the app. ``upload_dir`` defaults to config.UPLOAD_DIR (tests pass tmp_path)."""
     folder = Path(upload_dir) if upload_dir is not None else config.UPLOAD_DIR
+    slots = ScanSlots(config.MAX_CONCURRENT_SCANS)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -125,13 +145,22 @@ def create_app(upload_dir: Path | None = None) -> FastAPI:
         except scanner.EmptyQueryError as exc:
             raise ApiError(exc.code) from exc
 
+    def _release_slot(work: asyncio.Future[Any]) -> None:
+        slots.release()
+        if not work.cancelled() and work.exception() is not None:
+            logger.debug("scan thread ended with %s", type(work.exception()).__name__)
+
     @app.post("/api/scan")
     async def scan(request: Request) -> ScanReport:
         path = await receive_apk(request, folder)
         try:
-            return await asyncio.wait_for(
-                asyncio.to_thread(scanner.scan_apk, path), timeout=config.SCAN_TIMEOUT_SECONDS
-            )
+            if not slots.try_take():
+                logger.warning("all %d scan slots are busy", slots.limit)
+                raise ApiError("RATE_LIMITED")
+            work = asyncio.ensure_future(asyncio.to_thread(scanner.scan_apk, path))
+            work.add_done_callback(_release_slot)
+            # shield: on timeout the thread keeps running and keeps its slot until it ends.
+            return await asyncio.wait_for(asyncio.shield(work), timeout=config.SCAN_TIMEOUT_SECONDS)
         except TimeoutError as exc:
             logger.warning("scan timed out after %s s", config.SCAN_TIMEOUT_SECONDS)
             raise ApiError("UNREADABLE_APK") from exc

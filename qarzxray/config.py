@@ -30,6 +30,9 @@ MAX_UNCOMPRESSED_BYTES = 1024 * 1024 * 1024  # 1 GB declared total (local or cen
 # rarely above 20 MB. Bounds the parser's memory use per scan.
 MAX_PARSED_ENTRY_BYTES = 64 * 1024 * 1024
 SCAN_TIMEOUT_SECONDS = 30
+# A scan that times out keeps running in its worker thread (threads cannot be killed). At most
+# this many scans may run at once; when all are busy, new scans get 429 RATE_LIMITED.
+MAX_CONCURRENT_SCANS = 4
 # Room for multipart boundaries and part headers on top of the file itself. A request whose
 # declared or streamed body exceeds MAX_UPLOAD_BYTES + this is refused with FILE_TOO_LARGE.
 MULTIPART_OVERHEAD_BYTES = 64 * 1024

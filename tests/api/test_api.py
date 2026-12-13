@@ -297,6 +297,34 @@ def test_scan_timeout_is_unreadable_and_cleans_up(client, upload_dir, bad_apks, 
     assert leftover_files(upload_dir) == []
 
 
+def test_hung_scans_keep_their_slot_until_the_thread_ends(
+    fake_whitelist, upload_dir, bad_apks, monkeypatch
+):
+    """A timed-out worker thread cannot be killed, so it keeps its slot; when every slot is
+    held, new scans get 429 at once instead of piling up threads (SPEC §7 threat review)."""
+    import threading
+
+    monkeypatch.setattr(config, "SCAN_TIMEOUT_SECONDS", 0.05)
+    monkeypatch.setattr(config, "MAX_CONCURRENT_SCANS", 1)
+    release = threading.Event()
+    finished = threading.Event()
+
+    def stuck(path):
+        release.wait(5)
+        finished.set()
+        raise apk_parser.NotAnApkError("done")
+
+    monkeypatch.setattr(scanner, "scan_apk", stuck)
+    with TestClient(create_app(upload_dir), raise_server_exceptions=False) as test_client:
+        assert_error(post_file(test_client, bad_apks["not_apk"]), 422, "UNREADABLE_APK")
+        assert_error(post_file(test_client, bad_apks["not_apk"]), 429, "RATE_LIMITED")
+        release.set()
+        assert finished.wait(5)
+        time.sleep(0.2)  # the event loop frees the slot when the thread's future completes
+        assert_error(post_file(test_client, bad_apks["not_apk"]), 415, "NOT_AN_APK")
+    assert leftover_files(upload_dir) == []
+
+
 # --------------------------------------------------------------------------- TC-14 size cap
 
 
