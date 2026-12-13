@@ -1,0 +1,17 @@
+{
+  "package": "pk.demo.cash",
+  "label": "Demo Cash",
+  "version_name": "2.4",
+  "version_code": 24,
+  "min_sdk": 24,
+  "target_sdk": 34,
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.READ_CONTACTS"
+  ],
+  "sha256": "43e47cc668c1baa1f26173dc59cfd9cf51e745c5fe197964f1bf99f87a4c7b1c",
+  "signed": true,
+  "cert_sha256": [
+    "44E72B2EE6B0C620FE3A6010F742E74EB46F308C9989970612289922BEE78996"
+  ]
+}

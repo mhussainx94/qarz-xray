@@ -31,6 +31,7 @@ NAME_MATCH_THRESHOLD = 90  # >= this: LISTED
 NAME_SUGGEST_THRESHOLD = 70  # 70-89: POSSIBLE_MATCH with suggestions
 IMPERSONATION_THRESHOLD = 88  # label this similar to an approved app, different package
 MAX_SUGGESTIONS = 3
+MAX_QUERY_CHARS = 200  # lookup queries are cut to this length before matching
 
 # --- Risk score bands and weights (SPEC §3.3) -------------------------------
 GREEN_MAX = 29

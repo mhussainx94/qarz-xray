@@ -130,3 +130,35 @@ def rules():
     from qarzxray.rules import load_rules
 
     return load_rules()
+
+
+# --------------------------------------------------------------------------- scanner + API
+
+
+@pytest.fixture
+def fake_whitelist(monkeypatch):
+    """Point the scanner at the fictional whitelist (and reload its cache around the test)."""
+    from qarzxray import config, scanner
+
+    monkeypatch.setattr(config, "WHITELIST_PATH", FIXTURES_DIR / "whitelist_fake.json")
+    scanner.clear_cache()
+    yield
+    scanner.clear_cache()
+
+
+@pytest.fixture
+def mock_manifest(monkeypatch):
+    """Mock the androguard layer: read_manifest returns an appinfo_<name>.json fixture.
+
+    Call it with the fixture's short name, e.g. mock_manifest("listed_clean"). The real
+    size, magic-byte and archive checks still run; sha256 is computed from the real file.
+    """
+    from qarzxray import apk_parser
+
+    def _use(name: str) -> dict[str, Any]:
+        fields = json.loads((FIXTURES_DIR / f"appinfo_{name}.json").read_text(encoding="utf-8"))
+        fields.pop("sha256")
+        monkeypatch.setattr(apk_parser, "read_manifest", lambda path: dict(fields))
+        return fields
+
+    return _use

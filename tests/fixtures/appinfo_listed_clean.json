@@ -1,0 +1,18 @@
+{
+  "package": "pk.sample.pay",
+  "label": "Sample Pay",
+  "version_name": "3.1.0",
+  "version_code": 310,
+  "min_sdk": 24,
+  "target_sdk": 34,
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.CAMERA",
+    "android.permission.ACCESS_COARSE_LOCATION"
+  ],
+  "sha256": "aa00f3598fe7488c9ada85c79e0f9b5b580fde4e2da3eff196c8d62154cc29e8",
+  "signed": true,
+  "cert_sha256": [
+    "44E72B2EE6B0C620FE3A6010F742E74EB46F308C9989970612289922BEE78996"
+  ]
+}

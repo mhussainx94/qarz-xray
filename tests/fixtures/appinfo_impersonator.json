@@ -1,0 +1,17 @@
+{
+  "package": "pk.testlender.loans",
+  "label": "Test Lendr",
+  "version_name": "1.0",
+  "version_code": 1,
+  "min_sdk": 24,
+  "target_sdk": 34,
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.READ_CONTACTS"
+  ],
+  "sha256": "5e1e32c7c7fcffe290a8101996d3385fa39f082557ed74cd9fc6f319c17e4759",
+  "signed": true,
+  "cert_sha256": [
+    "44E72B2EE6B0C620FE3A6010F742E74EB46F308C9989970612289922BEE78996"
+  ]
+}

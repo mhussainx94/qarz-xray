@@ -1,0 +1,21 @@
+{
+  "package": "pk.fastqarz.demo",
+  "label": "FastQarz Demo",
+  "version_name": "1.2",
+  "version_code": 12,
+  "min_sdk": 24,
+  "target_sdk": 34,
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.READ_CONTACTS",
+    "android.permission.SEND_SMS",
+    "android.permission.READ_SMS",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.CALL_PHONE"
+  ],
+  "sha256": "d9240c405ddce1a39f30388a87a47f2621c6f384697871de571a580513360a90",
+  "signed": true,
+  "cert_sha256": [
+    "44E72B2EE6B0C620FE3A6010F742E74EB46F308C9989970612289922BEE78996"
+  ]
+}
