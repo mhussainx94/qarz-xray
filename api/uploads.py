@@ -107,9 +107,10 @@ class _FileCollector:
 
     def on_headers_finished(self) -> None:
         _, options = parse_options_header(self.headers.get(b"content-disposition", b""))
-        if options.get(b"name") == FIELD_NAME and not self.found:
+        # Only a file part counts: a plain text field named "file" has no filename parameter.
+        if options.get(b"name") == FIELD_NAME and b"filename" in options and not self.found:
             self.in_file = self.found = True
-            self.has_filename = bool(options.get(b"filename"))
+            self.has_filename = bool(options[b"filename"])
 
     def on_part_data(self, data: bytes, start: int, end: int) -> None:
         if not self.in_file or self.too_large:
@@ -145,6 +146,7 @@ def _check_declared_length(request: Request) -> None:
 async def receive_apk(request: Request, folder: Path) -> Path:
     """Stream the multipart field "file" to a new temp file in ``folder``; return its path.
 
+    Only a part named "file" that carries a filename parameter counts as the upload.
     Raises ApiError: NO_FILE (no / empty file field, not multipart, broken body) or
     FILE_TOO_LARGE (declared or streamed size over the limit). On any error the partial
     file is deleted before raising; on success the caller must delete the returned path.

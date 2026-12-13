@@ -110,3 +110,28 @@ def test_tc39_verdicts_are_bilingual(reason, kwargs) -> None:
 def test_tc39_status_texts_are_bilingual(status) -> None:
     text = status_text(status)
     _assert_pair(text["status_text_en"], text["status_text_ur"], str(status))
+
+
+# --------------------------------------------------------------------------- API errors + CLI
+
+
+def test_tc38_api_errors_and_cli_texts_have_no_forbidden_words() -> None:
+    from api import errors
+    from qarzxray import cli
+
+    texts = errors.all_texts() + cli.all_texts()
+    assert {t: _forbidden_in(t) for t in texts if _forbidden_in(t)} == {}
+
+
+def test_tc39_every_api_error_is_bilingual() -> None:
+    from api.errors import ERRORS
+
+    for code, info in ERRORS.items():
+        _assert_pair(info.message_en, info.message_ur, f"error.{code}")
+
+
+def test_tc39_every_cli_text_is_bilingual() -> None:
+    from qarzxray.cli import TEXTS
+
+    for key, (en, ur) in TEXTS.items():
+        _assert_pair(en, ur, f"cli.{key}")
