@@ -405,6 +405,29 @@ def test_body_over_limit_in_other_fields_is_refused(client, monkeypatch):
     assert_error(response, 413, "FILE_TOO_LARGE")
 
 
+def test_streamed_body_over_limit_in_other_fields_is_refused(
+    fake_whitelist, upload_dir, monkeypatch
+):
+    """No Content-Length: the running byte count stops a body padded with a text field."""
+    monkeypatch.setattr(config, "MAX_UPLOAD_BYTES", 1024)
+    monkeypatch.setattr(config, "MULTIPART_OVERHEAD_BYTES", 1024)
+    head = b'--qxboundary\r\nContent-Disposition: form-data; name="padding"\r\n\r\n'
+    chunks = [head] + [b"x" * 1024] * 10
+    headers = {"content-type": "multipart/form-data; boundary=qxboundary"}
+    status, read = _asgi_post(create_app(upload_dir), chunks, headers)
+    assert status == 413
+    assert read < len(chunks)
+    assert leftover_files(upload_dir) == []
+
+
+def test_malformed_multipart_is_no_file(fake_whitelist, upload_dir):
+    chunks = [b"--qxboundary\r\nthis header line has no colon\r\n\r\nx\r\n--qxboundary--\r\n"]
+    headers = {"content-type": "multipart/form-data; boundary=qxboundary"}
+    status, _ = _asgi_post(create_app(upload_dir), chunks, headers)
+    assert status == 400
+    assert leftover_files(upload_dir) == []
+
+
 # --------------------------------------------------------------------------- TC-18 cleanup
 
 

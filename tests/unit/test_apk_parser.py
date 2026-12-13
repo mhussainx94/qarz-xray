@@ -327,3 +327,11 @@ def test_truncated_local_header_is_unreadable(tmp_path: Path) -> None:
 
 def _never_called(path):
     raise AssertionError("androguard must not be reached")
+
+
+def test_manifest_values_the_model_rejects_are_unreadable(tmp_path: Path, monkeypatch) -> None:
+    path = _zip_with(tmp_path, {"AndroidManifest.xml": b"x"})
+    fields = {"package": "pk.x", "signed": True, "cert_sha256": ["not-a-fingerprint"]}
+    monkeypatch.setattr(apk_parser, "read_manifest", lambda p: dict(fields))
+    with pytest.raises(UnreadableApkError):
+        apk_parser.parse_apk(path)
