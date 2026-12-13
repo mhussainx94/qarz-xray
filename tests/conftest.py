@@ -162,3 +162,53 @@ def mock_manifest(monkeypatch):
         return fields
 
     return _use
+
+
+# --------------------------------------------------------------------------- real manifests
+# tests/fixtures/axml/*.axml are real binary AndroidManifest.xml files (fictional apps, no
+# code) taken from the local demo APKs. Zipping one in tmp_path gives a minimal, unsigned
+# APK that goes through the REAL androguard parser — no .apk file is ever committed.
+
+AXML_DIR = FIXTURES_DIR / "axml"
+
+
+def patch_axml_string(data: bytes, old: str, new: str) -> bytes:
+    """Replace one UTF-16 string-pool entry in a binary manifest with a string no longer
+    than the original (the pool keeps its size; the unused tail becomes zero padding)."""
+    if len(new) > len(old):
+        raise ValueError("the new string must not be longer than the old one")
+    before = struct.pack("<H", len(old)) + old.encode("utf-16-le") + b"\x00\x00"
+    after = struct.pack("<H", len(new)) + new.encode("utf-16-le") + b"\x00\x00"
+    after += b"\x00" * (len(before) - len(after))
+    if data.count(before) != 1:
+        raise ValueError(f"string {old!r} not found exactly once")
+    return data.replace(before, after)
+
+
+def make_real_apk(
+    folder: Path, manifest: str, *, label: str | None = None, package: str | None = None
+) -> Path:
+    """Zip tests/fixtures/axml/<manifest>.axml as an APK, optionally renaming label/package."""
+    data = (AXML_DIR / f"{manifest}.axml").read_bytes()
+    original = {
+        "demo_red": ("FastQarz Demo", "pk.fastqarz.demo"),
+        "demo_clean_unlisted": ("EasyCash Demo", "pk.easycash.demo"),
+    }[manifest]
+    if label is not None:
+        data = patch_axml_string(data, original[0], label)
+    if package is not None:
+        data = patch_axml_string(data, original[1], package)
+    path = folder / f"{manifest}.apk"
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("AndroidManifest.xml", data)
+    return path
+
+
+@pytest.fixture
+def real_apk(tmp_path: Path):
+    """Factory: real_apk("demo_red", label=..., package=...) -> path of a parseable APK."""
+
+    def _make(manifest: str, **changes: str) -> Path:
+        return make_real_apk(tmp_path, manifest, **changes)
+
+    return _make

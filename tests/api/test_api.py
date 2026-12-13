@@ -152,7 +152,7 @@ def test_scan_with_extra_form_fields(client, tmp_path, apk_files, mock_manifest)
     assert response.json()["verdict"]["reason"] == "LISTED_CLEAN"
 
 
-def test_attacker_label_is_returned_as_plain_data(client, tmp_path, apk_files, monkeypatch):
+def test_tc52_attacker_label_is_returned_as_plain_data(client, tmp_path, apk_files, monkeypatch):
     label = '<img src=x onerror="alert(1)"><script>alert(2)</script>'
     fields = {
         "package": "pk.unknown.thing",
@@ -171,6 +171,26 @@ def test_attacker_label_is_returned_as_plain_data(client, tmp_path, apk_files, m
     assert response.headers["content-type"].startswith("application/json")
     assert response.json()["app"]["label"] == label
     assert label not in response.json()["verdict"]["title_en"]
+
+
+@pytest.mark.parametrize(
+    ("manifest", "changes", "reason"),
+    [
+        ("demo_red", {}, Reason.NOT_LISTED),
+        ("demo_clean_unlisted", {"label": "Test Lendr"}, Reason.IMPERSONATION),
+    ],
+)
+def test_real_apk_through_the_api_without_mocks(
+    client, upload_dir, real_apk, manifest, changes, reason
+):
+    """Upload guard, archive checks, real androguard parse, verdict and cleanup together."""
+    response = post_file(client, real_apk(manifest, **changes))
+    assert response.status_code == 200, response.text
+    report = ScanReport.model_validate(response.json())
+    assert report.verdict.level == Level.RED
+    assert report.verdict.reason == reason
+    assert_security_headers(response)
+    assert leftover_files(upload_dir) == []
 
 
 # --------------------------------------------------------------------------- scan: errors
