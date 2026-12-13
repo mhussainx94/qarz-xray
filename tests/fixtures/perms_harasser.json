@@ -1,0 +1,11 @@
+{
+  "description": "Harassment profile: restricted + high findings and several capabilities.",
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.READ_CONTACTS",
+    "android.permission.SEND_SMS",
+    "android.permission.READ_SMS",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.CALL_PHONE"
+  ]
+}

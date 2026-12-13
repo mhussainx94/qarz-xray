@@ -1,0 +1,316 @@
+# Qarz X-Ray — permission rules and capabilities (docs/SPEC.md §3.2)
+#
+# tier      restricted = SECP restricts lending apps from this access (contacts, photo gallery)
+#           high       = enables harassment or surveillance
+#           explain    = often legitimate (e.g. KYC), but the user should know
+# capabilities = combinations of permissions translated into what the app can actually do
+#
+# TODO review Urdu: every *_ur field must be checked by a native speaker before submission.
+# Wording rule: never use the words listed in qarzxray/config.py FORBIDDEN_WORDS.
+
+version: "2026.12.13"
+
+sources:
+  secp:
+    name: "SECP digital lending rules (restriction on access to contacts and photo gallery)"
+    url: "https://www.secp.gov.pk/media-center/press-releases/secp-publishes-digital-lending-applications-whitelist/"
+  model:
+    name: "Qarz X-Ray risk model"
+    url: "docs/SPEC.md#32-datapermission_rulesyaml"
+
+permissions:
+  # ------------------------------------------------------------------ restricted (SECP)
+  - id: READ_CONTACTS
+    permission: android.permission.READ_CONTACTS
+    tier: restricted
+    category: contacts
+    icon: users
+    title_en: "Reads your contact list"
+    title_ur: "آپ کے رابطوں کی فہرست پڑھتی ہے"
+    why_en: "Illegal lenders use contact lists to pressure borrowers through family and friends. SECP rules restrict lending apps from accessing contacts."
+    why_ur: "غیر قانونی قرض ایپس رابطوں کی فہرست کے ذریعے رشتہ داروں اور دوستوں سے دباؤ ڈلواتی ہیں۔ SECP کے قواعد کے مطابق قرض ایپس کے لیے رابطوں تک رسائی پر پابندی ہے۔"
+    source: secp
+
+  - id: WRITE_CONTACTS
+    permission: android.permission.WRITE_CONTACTS
+    tier: restricted
+    category: contacts
+    icon: user-plus
+    title_en: "Can change or add contacts"
+    title_ur: "آپ کے رابطوں میں تبدیلی یا اضافہ کر سکتی ہے"
+    why_en: "A lending app has no reason to edit your phonebook, and SECP restricts lending apps from accessing contacts."
+    why_ur: "قرض ایپ کو آپ کی فون بک میں تبدیلی کی کوئی ضرورت نہیں، اور SECP نے قرض ایپس کی رابطوں تک رسائی پر پابندی لگائی ہے۔"
+    source: secp
+
+  - id: READ_EXTERNAL_STORAGE
+    permission: android.permission.READ_EXTERNAL_STORAGE
+    tier: restricted
+    category: photos
+    icon: folder-open
+    title_en: "Reads your photos and files"
+    title_ur: "آپ کی تصاویر اور فائلیں پڑھتی ہے"
+    why_en: "Gives access to photos and documents on your phone. SECP rules restrict lending apps from accessing the photo gallery."
+    why_ur: "اس سے فون میں موجود تصاویر اور دستاویزات تک رسائی ملتی ہے۔ SECP کے قواعد کے مطابق قرض ایپس کے لیے گیلری تک رسائی پر پابندی ہے۔"
+    source: secp
+
+  - id: READ_MEDIA_IMAGES
+    permission: android.permission.READ_MEDIA_IMAGES
+    tier: restricted
+    category: photos
+    icon: image
+    title_en: "Reads your photos"
+    title_ur: "آپ کی تصاویر پڑھتی ہے"
+    why_en: "Gives access to every photo on your phone. SECP rules restrict lending apps from accessing the photo gallery."
+    why_ur: "اس سے فون کی تمام تصاویر تک رسائی ملتی ہے۔ SECP کے قواعد کے مطابق قرض ایپس کے لیے گیلری تک رسائی پر پابندی ہے۔"
+    source: secp
+
+  - id: READ_MEDIA_VIDEO
+    permission: android.permission.READ_MEDIA_VIDEO
+    tier: restricted
+    category: photos
+    icon: video
+    title_en: "Reads your videos"
+    title_ur: "آپ کی ویڈیوز پڑھتی ہے"
+    why_en: "Gives access to every video on your phone. SECP rules restrict lending apps from accessing the gallery."
+    why_ur: "اس سے فون کی تمام ویڈیوز تک رسائی ملتی ہے۔ SECP کے قواعد کے مطابق قرض ایپس کے لیے گیلری تک رسائی پر پابندی ہے۔"
+    source: secp
+
+  - id: MANAGE_EXTERNAL_STORAGE
+    permission: android.permission.MANAGE_EXTERNAL_STORAGE
+    tier: restricted
+    category: files
+    icon: folder-open
+    title_en: "Can access all files on your phone"
+    title_ur: "آپ کے فون کی تمام فائلوں تک رسائی رکھ سکتی ہے"
+    why_en: "Full access to shared storage, including photos and documents. A lending app has no need for this."
+    why_ur: "تصاویر اور دستاویزات سمیت فون کی تمام فائلوں تک مکمل رسائی۔ قرض ایپ کو اس کی کوئی ضرورت نہیں۔"
+    source: secp
+
+  # ------------------------------------------------------------------ high risk (model)
+  - id: READ_SMS
+    permission: android.permission.READ_SMS
+    tier: high
+    category: sms
+    icon: message-square-text
+    title_en: "Reads your text messages"
+    title_ur: "آپ کے ٹیکسٹ پیغامات پڑھتی ہے"
+    why_en: "Text messages include bank alerts and one-time passwords (OTPs)."
+    why_ur: "ٹیکسٹ پیغامات میں بینک الرٹس اور OTP کوڈ بھی ہوتے ہیں۔"
+    source: model
+
+  - id: RECEIVE_SMS
+    permission: android.permission.RECEIVE_SMS
+    tier: high
+    category: sms
+    icon: message-square
+    title_en: "Sees new text messages as they arrive"
+    title_ur: "آنے والے نئے پیغامات فوراً دیکھ سکتی ہے"
+    why_en: "The app can read incoming messages, including OTP codes, the moment they arrive."
+    why_ur: "ایپ آنے والے پیغامات، بشمول OTP کوڈ، آتے ہی پڑھ سکتی ہے۔"
+    source: model
+
+  - id: SEND_SMS
+    permission: android.permission.SEND_SMS
+    tier: high
+    category: sms
+    icon: send
+    title_en: "Can send text messages from your phone"
+    title_ur: "آپ کے فون سے پیغامات بھیج سکتی ہے"
+    why_en: "Messages sent from your number can reach anyone, and may cost you money."
+    why_ur: "آپ کے نمبر سے بھیجے گئے پیغامات کسی کو بھی جا سکتے ہیں، اور ان پر آپ کے پیسے بھی لگ سکتے ہیں۔"
+    source: model
+
+  - id: READ_CALL_LOG
+    permission: android.permission.READ_CALL_LOG
+    tier: high
+    category: calls
+    icon: phone-incoming
+    title_en: "Reads your call history"
+    title_ur: "آپ کی کالز کی تفصیل پڑھتی ہے"
+    why_en: "Your call history shows who you talk to most — the people a harasser would target."
+    why_ur: "کالز کی تفصیل سے پتا چلتا ہے کہ آپ کن لوگوں سے زیادہ بات کرتے ہیں — ہراساں کرنے والے انہی کو نشانہ بناتے ہیں۔"
+    source: model
+
+  - id: WRITE_CALL_LOG
+    permission: android.permission.WRITE_CALL_LOG
+    tier: high
+    category: calls
+    icon: phone-forwarded
+    title_en: "Can change your call history"
+    title_ur: "آپ کی کالز کی تفصیل میں تبدیلی کر سکتی ہے"
+    why_en: "A lending app has no reason to edit your call records."
+    why_ur: "قرض ایپ کو آپ کی کالز کا ریکارڈ بدلنے کی کوئی ضرورت نہیں۔"
+    source: model
+
+  - id: CALL_PHONE
+    permission: android.permission.CALL_PHONE
+    tier: high
+    category: calls
+    icon: phone-call
+    title_en: "Can make phone calls"
+    title_ur: "فون کالز کر سکتی ہے"
+    why_en: "The app can call any number directly."
+    why_ur: "ایپ براہِ راست کسی بھی نمبر پر کال کر سکتی ہے۔"
+    source: model
+
+  - id: RECORD_AUDIO
+    permission: android.permission.RECORD_AUDIO
+    tier: high
+    category: microphone
+    icon: mic
+    title_en: "Can record audio with your microphone"
+    title_ur: "آپ کے مائیکروفون سے آواز ریکارڈ کر سکتی ہے"
+    why_en: "A lending app rarely needs your microphone."
+    why_ur: "قرض ایپ کو عام طور پر مائیکروفون کی ضرورت نہیں ہوتی۔"
+    source: model
+
+  - id: GET_ACCOUNTS
+    permission: android.permission.GET_ACCOUNTS
+    tier: high
+    category: accounts
+    icon: at-sign
+    title_en: "Sees the accounts on your phone"
+    title_ur: "آپ کے فون میں موجود اکاؤنٹس دیکھ سکتی ہے"
+    why_en: "Shows which email and app accounts you use."
+    why_ur: "اس سے پتا چلتا ہے کہ آپ کون سے ای میل اور ایپ اکاؤنٹس استعمال کرتے ہیں۔"
+    source: model
+
+  - id: SYSTEM_ALERT_WINDOW
+    permission: android.permission.SYSTEM_ALERT_WINDOW
+    tier: high
+    category: screen
+    icon: layers
+    title_en: "Can draw over other apps"
+    title_ur: "دوسری ایپس کے اوپر اسکرین دکھا سکتی ہے"
+    why_en: "Lets the app show windows on top of other apps — for example, to cover what you are doing or to push pressure messages."
+    why_ur: "اس سے ایپ دوسری ایپس کے اوپر کھڑکیاں دکھا سکتی ہے — مثلاً آپ کی اسکرین ڈھانپنے یا دباؤ والے پیغامات دکھانے کے لیے۔"
+    source: model
+
+  - id: QUERY_ALL_PACKAGES
+    permission: android.permission.QUERY_ALL_PACKAGES
+    tier: high
+    category: apps
+    icon: app-window
+    title_en: "Sees every app installed on your phone"
+    title_ur: "آپ کے فون کی ہر انسٹال شدہ ایپ دیکھ سکتی ہے"
+    why_en: "The list of your apps reveals your bank, wallet and personal habits."
+    why_ur: "آپ کی ایپس کی فہرست سے آپ کے بینک، والیٹ اور ذاتی عادات کا پتا چلتا ہے۔"
+    source: model
+
+  - id: REQUEST_INSTALL_PACKAGES
+    permission: android.permission.REQUEST_INSTALL_PACKAGES
+    tier: high
+    category: apps
+    icon: download
+    title_en: "Can ask to install other apps"
+    title_ur: "دوسری ایپس انسٹال کرنے کی درخواست کر سکتی ہے"
+    why_en: "Can be used to push more apps onto your phone from outside the Play Store."
+    why_ur: "اس کے ذریعے پلے اسٹور کے باہر سے مزید ایپس آپ کے فون میں ڈلوائی جا سکتی ہیں۔"
+    source: model
+
+  # ------------------------------------------------------------------ explain (model)
+  - id: CAMERA
+    permission: android.permission.CAMERA
+    tier: explain
+    category: camera
+    icon: camera
+    title_en: "Uses your camera"
+    title_ur: "آپ کا کیمرہ استعمال کرتی ہے"
+    why_en: "Usually used for CNIC photos and selfie checks during sign-up. Common in approved apps."
+    why_ur: "عام طور پر رجسٹریشن کے وقت شناختی کارڈ کی تصویر اور سیلفی کے لیے استعمال ہوتا ہے۔ منظور شدہ ایپس میں یہ عام بات ہے۔"
+    source: model
+
+  - id: ACCESS_FINE_LOCATION
+    permission: android.permission.ACCESS_FINE_LOCATION
+    tier: explain
+    category: location
+    icon: map-pin
+    title_en: "Knows your exact location"
+    title_ur: "آپ کی درست لوکیشن جانتی ہے"
+    why_en: "Lenders sometimes use location to check identity, but it also shows where you live and work."
+    why_ur: "قرض دینے والے کبھی کبھار شناخت کی تصدیق کے لیے لوکیشن لیتے ہیں، مگر اس سے یہ بھی پتا چلتا ہے کہ آپ کہاں رہتے اور کام کرتے ہیں۔"
+    source: model
+
+  - id: ACCESS_COARSE_LOCATION
+    permission: android.permission.ACCESS_COARSE_LOCATION
+    tier: explain
+    category: location
+    icon: map
+    title_en: "Knows your approximate location"
+    title_ur: "آپ کی اندازاً لوکیشن جانتی ہے"
+    why_en: "Shows roughly which area you are in."
+    why_ur: "اس سے اندازہ ہوتا ہے کہ آپ کس علاقے میں ہیں۔"
+    source: model
+
+  - id: READ_PHONE_STATE
+    permission: android.permission.READ_PHONE_STATE
+    tier: explain
+    category: phone
+    icon: smartphone
+    title_en: "Reads your phone's status and identity"
+    title_ur: "آپ کے فون کی حالت اور شناخت پڑھتی ہے"
+    why_en: "Used to identify your device and SIM, and to see when you are on a call."
+    why_ur: "اس سے آپ کے فون اور سم کی شناخت ہوتی ہے، اور پتا چلتا ہے کہ آپ کب کال پر ہیں۔"
+    source: model
+
+capabilities:
+  - id: text_your_contacts
+    requires_all: [READ_CONTACTS, SEND_SMS]
+    severity: high
+    icon: message-square-warning
+    title_en: "Can send messages to everyone in your phonebook"
+    title_ur: "آپ کی فون بک کے ہر فرد کو پیغام بھیج سکتی ہے"
+    why_en: "Reading contacts plus sending SMS is the exact combination used to message a borrower's family and friends."
+    why_ur: "رابطے پڑھنا اور SMS بھیجنا — یہی وہ امتزاج ہے جس سے قرض لینے والے کے گھر والوں اور دوستوں کو پیغامات بھیجے جاتے ہیں۔"
+    source: model
+
+  - id: upload_contacts
+    requires_all: [READ_CONTACTS, INTERNET]
+    severity: high
+    icon: upload
+    title_en: "Can upload your whole contact list"
+    title_ur: "آپ کے تمام رابطوں کی فہرست اپ لوڈ کر سکتی ہے"
+    why_en: "Once uploaded, your contacts are out of your control."
+    why_ur: "ایک بار اپ لوڈ ہونے کے بعد آپ کے رابطے آپ کے اختیار میں نہیں رہتے۔"
+    source: model
+
+  - id: read_bank_sms
+    requires_all: [READ_SMS, INTERNET]
+    severity: high
+    icon: landmark
+    title_en: "Can read your bank and OTP messages and send them out"
+    title_ur: "آپ کے بینک اور OTP والے پیغامات پڑھ کر باہر بھیج سکتی ہے"
+    why_en: "Bank alerts reveal your balance and spending; OTPs can unlock your accounts."
+    why_ur: "بینک الرٹس سے آپ کا بیلنس اور خرچ معلوم ہوتا ہے، اور OTP سے آپ کے اکاؤنٹس کھولے جا سکتے ہیں۔"
+    source: model
+
+  - id: upload_photos
+    requires_any: [READ_EXTERNAL_STORAGE, READ_MEDIA_IMAGES, MANAGE_EXTERNAL_STORAGE]
+    requires_all: [INTERNET]
+    severity: high
+    icon: image-up
+    title_en: "Can upload your photos"
+    title_ur: "آپ کی تصاویر اپ لوڈ کر سکتی ہے"
+    why_en: "Personal photos can be used to shame or threaten borrowers."
+    why_ur: "ذاتی تصاویر کو قرض لینے والوں کو شرمندہ کرنے یا دھمکانے کے لیے استعمال کیا جا سکتا ہے۔"
+    source: model
+
+  - id: call_your_contacts
+    requires_all: [READ_CONTACTS, CALL_PHONE]
+    severity: high
+    icon: phone-outgoing
+    title_en: "Can call people in your phonebook"
+    title_ur: "آپ کی فون بک کے لوگوں کو کال کر سکتی ہے"
+    why_en: "Calls to your contacts can be used to pressure you through them."
+    why_ur: "آپ کے رابطوں کو کالز کر کے ان کے ذریعے آپ پر دباؤ ڈالا جا سکتا ہے۔"
+    source: model
+
+  - id: screen_overlay
+    requires_all: [SYSTEM_ALERT_WINDOW]
+    severity: high
+    icon: layers
+    title_en: "Can show screens on top of your other apps"
+    title_ur: "آپ کی دوسری ایپس کے اوپر اسکرین دکھا سکتی ہے"
+    why_en: "Overlays can hide what you are doing or push pressure messages over other apps."
+    why_ur: "اوورلے کے ذریعے آپ کی اسکرین چھپائی جا سکتی ہے یا دوسری ایپس کے اوپر دباؤ والے پیغامات دکھائے جا سکتے ہیں۔"
+    source: model

@@ -1,0 +1,77 @@
+{
+  "app.name": "Qarz X-Ray",
+  "lang.switch": "اردو",
+  "lang.switch_label": "Switch to Urdu",
+  "nav.back": "Back",
+  "nav.about": "How it works",
+
+  "home.tagline": "Check a loan app before it checks you.",
+  "home.placeholder": "App name or Play Store link",
+  "home.examples": "For example: the app's name, or a play.google.com link",
+  "home.check": "Check app",
+  "home.or": "or",
+  "home.scan": "Scan an APK file",
+  "home.scan_hint": "APK files up to 100 MB. Your file is never installed or run.",
+  "home.sample": "Try a sample",
+  "home.how_title": "How it works",
+  "home.how_1": "Type the app's name or paste its Play Store link.",
+  "home.how_2": "We check it against SECP's official list of approved loan apps.",
+  "home.how_3": "Upload the APK to see what the app can access on your phone.",
+
+  "trust.source": "Official SECP list · as of {date}",
+  "trust.privacy": "Your file is deleted right after the scan. Nothing is saved.",
+
+  "lookup.deep_scan": "Get a deeper check — scan the APK",
+  "lookup.nbfc": "Run by {nbfc}",
+  "lookup.suggestion_hint": "Tap a name to check it.",
+
+  "scan.title": "Checking the app",
+  "scan.step_read": "Reading the app…",
+  "scan.step_list": "Checking SECP's list…",
+  "scan.step_perms": "Checking permissions…",
+
+  "verdict.level.RED": "High risk",
+  "verdict.level.ORANGE": "Be careful",
+  "verdict.level.GREEN": "Looks okay",
+
+  "report.risk": "Risk",
+  "report.can_do": "What this app can do",
+  "report.findings": "What it asks for",
+  "report.secp_status": "SECP status",
+  "report.secp_listed": "On SECP's approved list — run by {nbfc}",
+  "report.secp_not_listed": "Not on SECP's approved list (as of {date})",
+  "report.advice": "What you should do",
+  "report.tech": "Technical details",
+  "report.package": "Package ID",
+  "report.version": "Version",
+  "report.sdk": "Android SDK (minimum / target)",
+  "report.sha256": "SHA-256 fingerprint",
+  "report.certificate": "Signing certificate",
+  "report.unsigned": "Not signed",
+  "report.other_permissions": "Other permissions",
+  "report.sample_badge": "Sample report — not a real app",
+  "report.sources": "Sources",
+
+  "action.share": "Share on WhatsApp",
+  "action.another": "Check another app",
+  "action.retry": "Try again",
+  "action.listen": "Listen",
+
+  "share.text": "{app}: {verdict}. Checked with Qarz X-Ray against SECP's list (as of {date}). {link}",
+
+  "error.offline": "Can't reach the checker. Please try again.",
+  "error.timeout": "The check took too long. Please try again.",
+  "error.generic": "Something went wrong. Please try again.",
+
+  "about.title": "About Qarz X-Ray",
+  "about.checks_title": "What it checks",
+  "about.checks_body": "Whether the app is on SECP's official whitelist of digital lending apps, and which permissions its APK asks for.",
+  "about.limits_title": "What it doesn't check",
+  "about.limits_body": "It does not run the app or watch what it does, check interest rates or loan terms, or check apps already installed on your phone.",
+  "about.privacy_title": "Privacy",
+  "about.privacy_body": "No account, no tracking. Uploaded files are deleted right after the scan.",
+  "about.open_source_title": "Open source",
+  "about.open_source_body": "The code, rules and data are public under the MIT licence.",
+
+  "footer.disclaimer": "An awareness tool, not legal advice. Always confirm on SECP's website."
+}

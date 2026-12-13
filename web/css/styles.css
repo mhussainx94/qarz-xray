@@ -1,0 +1,114 @@
+/* Qarz X-Ray — design tokens and base styles (docs/SPEC.md §6.5–6.7).
+   Phase 3 builds every component on top of these tokens. Use logical properties only
+   (margin-inline, padding-inline, inset-inline) so the layout mirrors for Urdu (RTL). */
+
+:root {
+  /* Brand */
+  --brand-900: #0b2545;
+  --brand-600: #13497b;
+  --accent: #0e9f6e;
+
+  /* Verdict colours: background / border / text (text meets WCAG AA on its background) */
+  --red-bg: #fef3f2;
+  --red-border: #fda29b;
+  --red-text: #b42318;
+  --orange-bg: #fffaeb;
+  --orange-border: #fec84b;
+  --orange-text: #93370d;
+  --green-bg: #ecfdf3;
+  --green-border: #75e0a7;
+  --green-text: #067647;
+
+  /* Neutrals */
+  --text: #101828;
+  --text-muted: #475467;
+  --border: #eaecf0;
+  --surface: #ffffff;
+  --page: #f9fafb;
+
+  /* Shape, spacing, elevation */
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 3px rgb(16 24 40 / 10%);
+
+  /* Typography — English */
+  --font-en: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --leading: 1.5;
+
+  /* Typography — Urdu (Nastaliq needs more size and line height) */
+  --font-ur: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  --text-base-ur: 18px;
+  --text-2xl-ur: 30px;
+  --leading-ur: 2;
+
+  /* Layout and interaction */
+  --content-max: 640px;
+  --tap-min: 44px;
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: var(--text-base);
+  line-height: var(--leading);
+  color: var(--text);
+  background: var(--page);
+}
+
+html[lang="ur"] body {
+  font-family: var(--font-ur);
+  font-size: var(--text-base-ur);
+  line-height: var(--leading-ur);
+}
+
+.container {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+/* Numbers, package names, hashes and URLs stay left-to-right inside Urdu text. */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-600);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

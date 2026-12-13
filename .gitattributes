@@ -1,0 +1,15 @@
+# Keep every text file LF so Windows, WSL, Docker and CI see identical files.
+* text=auto eol=lf
+
+# Binary assets
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.webp   binary
+*.woff   binary
+*.woff2  binary
+*.ttf    binary
+*.pdf    binary
+*.apk    binary

@@ -1,0 +1,77 @@
+{
+  "app.name": "قرض ایکسرے",
+  "lang.switch": "English",
+  "lang.switch_label": "انگریزی میں دیکھیں",
+  "nav.back": "واپس",
+  "nav.about": "یہ کیسے کام کرتا ہے",
+
+  "home.tagline": "قرض ایپ انسٹال کرنے سے پہلے اس کا ایکسرے کریں۔",
+  "home.placeholder": "ایپ کا نام یا پلے اسٹور لنک",
+  "home.examples": "مثال کے طور پر: ایپ کا نام، یا play.google.com کا لنک",
+  "home.check": "ایپ چیک کریں",
+  "home.or": "یا",
+  "home.scan": "APK فائل اسکین کریں",
+  "home.scan_hint": "100 MB تک کی APK فائل۔ آپ کی فائل نہ انسٹال کی جاتی ہے نہ چلائی جاتی ہے۔",
+  "home.sample": "نمونہ دیکھیں",
+  "home.how_title": "یہ کیسے کام کرتا ہے",
+  "home.how_1": "ایپ کا نام لکھیں یا اس کا پلے اسٹور لنک پیسٹ کریں۔",
+  "home.how_2": "ہم اسے SECP کی منظور شدہ قرض ایپس کی سرکاری فہرست سے ملاتے ہیں۔",
+  "home.how_3": "APK اپ لوڈ کریں اور دیکھیں کہ ایپ آپ کے فون میں کن چیزوں تک رسائی رکھتی ہے۔",
+
+  "trust.source": "SECP کی سرکاری فہرست · {date} تک",
+  "trust.privacy": "اسکین کے فوراً بعد آپ کی فائل ڈیلیٹ کر دی جاتی ہے۔ کچھ بھی محفوظ نہیں کیا جاتا۔",
+
+  "lookup.deep_scan": "مزید جانچ کے لیے APK اسکین کریں",
+  "lookup.nbfc": "{nbfc} کے زیرِ انتظام",
+  "lookup.suggestion_hint": "چیک کرنے کے لیے نام پر ٹیپ کریں۔",
+
+  "scan.title": "ایپ کی جانچ ہو رہی ہے",
+  "scan.step_read": "ایپ پڑھی جا رہی ہے…",
+  "scan.step_list": "SECP کی فہرست چیک ہو رہی ہے…",
+  "scan.step_perms": "اجازتیں چیک ہو رہی ہیں…",
+
+  "verdict.level.RED": "زیادہ خطرہ",
+  "verdict.level.ORANGE": "احتیاط کریں",
+  "verdict.level.GREEN": "ٹھیک لگتی ہے",
+
+  "report.risk": "خطرہ",
+  "report.can_do": "یہ ایپ کیا کر سکتی ہے",
+  "report.findings": "یہ کیا اجازتیں مانگتی ہے",
+  "report.secp_status": "SECP کی صورتحال",
+  "report.secp_listed": "SECP کی منظور شدہ فہرست میں شامل — {nbfc} کے زیرِ انتظام",
+  "report.secp_not_listed": "SECP کی منظور شدہ فہرست میں شامل نہیں ({date} تک)",
+  "report.advice": "آپ کو کیا کرنا چاہیے",
+  "report.tech": "تکنیکی تفصیلات",
+  "report.package": "پیکیج آئی ڈی",
+  "report.version": "ورژن",
+  "report.sdk": "اینڈرائیڈ SDK (کم از کم / ہدف)",
+  "report.sha256": "SHA-256 فنگر پرنٹ",
+  "report.certificate": "سائننگ سرٹیفکیٹ",
+  "report.unsigned": "سائن شدہ نہیں",
+  "report.other_permissions": "دیگر اجازتیں",
+  "report.sample_badge": "نمونہ رپورٹ — یہ کوئی اصل ایپ نہیں",
+  "report.sources": "ماخذ",
+
+  "action.share": "واٹس ایپ پر شیئر کریں",
+  "action.another": "دوسری ایپ چیک کریں",
+  "action.retry": "دوبارہ کوشش کریں",
+  "action.listen": "سنیں",
+
+  "share.text": "{app}: {verdict}۔ قرض ایکسرے کے ذریعے SECP کی فہرست ({date} تک) سے چیک کیا گیا۔ {link}",
+
+  "error.offline": "چیکر سے رابطہ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+  "error.timeout": "جانچ میں بہت دیر لگ گئی۔ دوبارہ کوشش کریں۔",
+  "error.generic": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔",
+
+  "about.title": "قرض ایکسرے کے بارے میں",
+  "about.checks_title": "یہ کیا چیک کرتا ہے",
+  "about.checks_body": "کیا ایپ SECP کی ڈیجیٹل قرض ایپس کی سرکاری وائٹ لسٹ میں شامل ہے، اور اس کی APK کون سی اجازتیں مانگتی ہے۔",
+  "about.limits_title": "یہ کیا چیک نہیں کرتا",
+  "about.limits_body": "یہ ایپ کو نہیں چلاتا اور نہ اس کی سرگرمی دیکھتا ہے، سود کی شرح یا قرض کی شرائط چیک نہیں کرتا، اور آپ کے فون میں پہلے سے انسٹال ایپس چیک نہیں کرتا۔",
+  "about.privacy_title": "رازداری",
+  "about.privacy_body": "نہ کوئی اکاؤنٹ، نہ ٹریکنگ۔ اپ لوڈ کی گئی فائلیں اسکین کے فوراً بعد ڈیلیٹ کر دی جاتی ہیں۔",
+  "about.open_source_title": "اوپن سورس",
+  "about.open_source_body": "کوڈ، قواعد اور ڈیٹا MIT لائسنس کے تحت سب کے لیے دستیاب ہیں۔",
+
+  "footer.disclaimer": "یہ آگاہی کا ایک ٹول ہے، قانونی مشورہ نہیں۔ ہمیشہ SECP کی ویب سائٹ پر تصدیق کریں۔"
+}

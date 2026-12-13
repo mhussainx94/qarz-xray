@@ -1,0 +1,42 @@
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# ---------------------------------------------------------------- tooling caches and reports
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+test-results/
+playwright-report/
+
+# ---------------------------------------------------------------- secrets (the project needs none)
+.env
+.env.*
+
+# ---------------------------------------------------------------- app files that must never be committed
+*.apk
+*.apks
+*.xapk
+*.aab
+demo-apks/
+uploads/
+real-apks.csv
+
+# ---------------------------------------------------------------- OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

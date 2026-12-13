@@ -1,0 +1,7 @@
+{
+  "description": "Contacts access: one restricted finding and the upload_contacts capability.",
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.READ_CONTACTS"
+  ]
+}

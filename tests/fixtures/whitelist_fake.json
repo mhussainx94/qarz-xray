@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "source": "Test fixture — fictional data",
+    "source_url": "https://example.invalid/whitelist",
+    "as_of": "2026-01-01",
+    "pdf_filename": "fixture.pdf",
+    "retrieved_on": "2026-01-01",
+    "curated_by": "tests",
+    "notes": "Fictional entries for automated tests only (docs/TEST_PLAN.md §4.1)."
+  },
+  "entries": [
+    {
+      "nbfc": "Test Lender Ltd",
+      "app_name": "Test Lender",
+      "aliases": [],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=pk.test.lender",
+      "package_id": "pk.test.lender",
+      "signing_cert_sha256": ["5A1F0C3E9B7D24E6A8C1F05B3D7E9A2C4F6B8D0E1A3C5E7F9B2D4F6A8C0E2B4D"]
+    },
+    {
+      "nbfc": "Demo Finance (Pvt) Ltd",
+      "app_name": "Demo Cash",
+      "aliases": ["ڈیمو کیش"],
+      "category": "nano",
+      "play_store_url": "https://play.google.com/store/apps/details?id=pk.demo.cash",
+      "package_id": "pk.demo.cash",
+      "signing_cert_sha256": null
+    },
+    {
+      "nbfc": "Sample Credit Ltd",
+      "app_name": "Sample Pay",
+      "aliases": [],
+      "category": "other",
+      "play_store_url": "https://play.google.com/store/apps/details?id=pk.sample.pay",
+      "package_id": "pk.sample.pay",
+      "signing_cert_sha256": null
+    }
+  ]
+}

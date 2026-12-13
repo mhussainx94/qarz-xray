@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "source": "SECP — White List of Digital Lending Apps",
+    "source_url": "https://www.secp.gov.pk/document/digital-lending-apps-being-run-and-administered-by-duly-licensed-lending-nbfcs/",
+    "as_of": "2026-09-11",
+    "pdf_filename": "Name-of-Digital-Applications-run-by-the-Lending-NBFC-September-29-2026.pdf",
+    "retrieved_on": null,
+    "curated_by": "Muhammad Hussain",
+    "notes": "Entries are copied by hand from SECP's official PDF. Package IDs come from the official Play Store links SECP lists. Set retrieved_on to the date you downloaded the PDF."
+  },
+  "entries": []
+}

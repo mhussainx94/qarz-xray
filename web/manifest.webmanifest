@@ -1,0 +1,17 @@
+{
+  "name": "Qarz X-Ray — loan app checker",
+  "short_name": "Qarz X-Ray",
+  "description": "Check a loan app against SECP's whitelist and see what its APK can access, in Urdu or English.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F9FAFB",
+  "theme_color": "#0B2545",
+  "lang": "en",
+  "dir": "auto",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

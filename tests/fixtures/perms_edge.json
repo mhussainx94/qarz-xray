@@ -1,0 +1,21 @@
+{
+  "description": "Edge cases for permission normalisation (TC-27).",
+  "cases": {
+    "duplicates": [
+      "android.permission.READ_CONTACTS",
+      "android.permission.READ_CONTACTS",
+      "READ_CONTACTS"
+    ],
+    "mixed_forms": [
+      "READ_SMS",
+      "android.permission.SEND_SMS",
+      "read_call_log"
+    ],
+    "custom": [
+      "com.vendor.permission.C2D_MESSAGE",
+      "pk.test.lender.permission.INTERNAL",
+      "android.permission.INTERNET"
+    ],
+    "empty": []
+  }
+}

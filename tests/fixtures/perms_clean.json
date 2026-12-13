@@ -1,0 +1,8 @@
+{
+  "description": "Normal KYC permissions only: expect no restricted/high findings and no capabilities.",
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.CAMERA",
+    "android.permission.ACCESS_COARSE_LOCATION"
+  ]
+}
