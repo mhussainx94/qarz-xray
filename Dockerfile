@@ -15,7 +15,7 @@ WORKDIR /app
 COPY pyproject.toml README.md LICENSE ./
 COPY qarzxray ./qarzxray
 COPY api ./api
-RUN pip install .
+RUN pip install . && rm -rf build ./*.egg-info
 
 # Runtime data and the web client (found through QARZXRAY_HOME).
 COPY data ./data
@@ -25,4 +25,7 @@ RUN useradd --create-home --uid 10001 appuser
 USER appuser
 
 EXPOSE 8000
+# python:slim has no curl; the standard library is enough for a liveness probe.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"
 CMD ["qarzxray", "serve", "--host", "0.0.0.0", "--port", "8000"]
