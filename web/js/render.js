@@ -190,7 +190,6 @@ export function homeView(opts) {
 export function lookupView(report, opts) {
   const match = report.whitelist || {};
   const status = match.status in STATUS_ICON ? match.status : "NOT_LISTED";
-  const entry = match.entry;
 
   const card = el("section", { class: `status-card status-card--${status}`, role: "status" }, [
     heading("", {}),
@@ -199,15 +198,6 @@ export function lookupView(report, opts) {
   ]);
   const h1 = card.querySelector("h1");
   h1.append(icon(STATUS_ICON[status]), el("span", { text: t(`lookup.status.${status}`) }));
-
-  if (status === "LISTED" && entry) {
-    card.append(
-      el("div", { class: "listed-app" }, [
-        el("strong", {}, [el("bdi", { text: entry.app_name })]),
-        el("span", {}, [tf("lookup.nbfc", { nbfc: entry.nbfc })]),
-      ]),
-    );
-  }
 
   const suggestions = Array.isArray(match.suggestions) ? match.suggestions : [];
   if (status !== "LISTED" && suggestions.length) {
@@ -376,7 +366,6 @@ function secpStatus(report) {
       );
     }
   }
-  if (asOf) lines.push(el("p", { class: "muted small" }, [tf("trust.source", { date: formatDate(asOf) })]));
   return section(t("report.secp_status"), lines);
 }
 
